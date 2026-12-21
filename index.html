@@ -1,1029 +1,736 @@
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<meta name="description" content="WALDZEIT – Dein Rückzugsort in der Natur. Ferienhaus mit Sauna, Badefass und traumhafter Terrasse.">
 <title>WALDZEIT – Ferienhaus & Wellness</title>
-<meta name="description" content="WALDZEIT – Dein besonderer Rückzugsort mit privater Sauna, Badefass und traumhafter Terrasse.">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-
 <style>
 :root {
-  --dark:#202820;
-  --green:#596b58;
-  --cream:#f5f2eb;
-  --gold:#b59a6a;
-  --white:#fffefa;
+  --green: #263b30;
+  --dark: #202820;
+  --cream: #f7f5ef;
+  --gold: #b59a6a;
+  --white: #ffffff;
+  --muted: #777b70;
 }
-
 * {
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
-
 html {
-  scroll-behavior:smooth;
-  scroll-padding-top:90px;
+  scroll-behavior: smooth;
 }
-
 body {
-  font-family:'DM Sans',sans-serif;
-  color:var(--dark);
-  background:var(--white);
-  line-height:1.7;
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--dark);
+  line-height: 1.7;
 }
-
+a {
+  color: inherit;
+  text-decoration: none;
+}
 img {
-  display:block;
-  max-width:100%;
+  display: block;
+  width: 100%;
+  object-fit: cover;
 }
-
+button {
+  font: inherit;
+  cursor: pointer;
+}
+.container {
+  width: min(1160px, 90%);
+  margin: auto;
+}
+header {
+  background: var(--cream);
+  padding: 22px 0;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid #e8e5dc;
+}
 nav {
-  position:sticky;
-  top:0;
-  z-index:20;
-  background:rgba(255,254,250,.97);
-  padding:17px 6%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  box-shadow:0 2px 15px #00000008;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
 }
-
 .logo {
-  font-family:'Playfair Display',serif;
-  font-size:29px;
-  letter-spacing:3px;
-  font-weight:bold;
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  letter-spacing: 3px;
+  font-weight: 700;
 }
-
-nav .links {
-  display:flex;
-  gap:22px;
+.nav-links {
+  display: flex;
+  gap: 28px;
+  font-size: 14px;
 }
-
-nav a {
-  color:var(--dark);
-  text-decoration:none;
-  font-size:14px;
+.nav-links a:hover {
+  color: var(--gold);
 }
-
 .hero {
-  min-height:690px;
-  display:flex;
-  align-items:flex-end;
-  padding:85px 9%;
-  color:white;
+  min-height: 680px;
+  display: flex;
+  align-items: end;
   background:
-    linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,.05)),
-    url('./haus-aussen.webp') center/cover no-repeat;
+    linear-gradient(0deg, rgba(0,0,0,.68), transparent 75%),
+    url('./haus-aussen.webp') center/cover;
+  color: white;
 }
-
 .hero-content {
-  max-width:760px;
+  padding: 90px 0;
 }
-
 .eyebrow {
-  color:var(--gold);
-  letter-spacing:3px;
-  text-transform:uppercase;
-  font-size:12px;
-  font-weight:bold;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 12px;
+  font-weight: 700;
 }
-
 .hero h1 {
-  font-family:'Playfair Display',serif;
-  font-size:clamp(48px,8vw,88px);
-  line-height:1.1;
-  margin:20px 0;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(48px, 8vw, 88px);
+  line-height: 1.1;
+  margin: 20px 0;
 }
-
 .hero p {
-  font-size:18px;
-  max-width:570px;
+  max-width: 580px;
+  font-size: 18px;
 }
-
 .btn {
-  display:inline-block;
-  padding:14px 27px;
-  background:var(--dark);
-  color:white;
-  text-decoration:none;
-  margin-top:22px;
-  border:0;
-  cursor:pointer;
-  font:inherit;
-  transition:.3s;
+  display: inline-block;
+  background: var(--gold);
+  color: white;
+  padding: 15px 28px;
+  border: none;
+  margin-top: 28px;
+  transition: .3s;
 }
-
 .btn:hover {
-  background:var(--green);
+  background: var(--green);
 }
-
 section {
-  padding:95px 9%;
+  padding: 100px 0;
 }
-
-h2 {
-  font-family:'Playfair Display',serif;
-  font-size:clamp(35px,5vw,55px);
-  line-height:1.2;
-  margin:15px 0 25px;
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 5vw, 48px);
+  margin: 12px 0 24px;
+  line-height: 1.2;
 }
-
-.intro,
-.interior {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:65px;
-  align-items:center;
+.intro {
+  text-align: center;
+  max-width: 760px;
+  margin: auto;
 }
-
-.intro img,
-.interior img {
-  width:100%;
-  height:450px;
-  object-fit:cover;
+.intro p {
+  color: var(--muted);
+  font-size: 17px;
 }
-
 .features {
-  background:var(--cream);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  margin-top: 55px;
 }
-
-.feature-grid {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:30px;
-  margin-top:45px;
-}
-
 .feature {
-  border-top:1px solid #c8c8bc;
-  padding-top:20px;
+  text-align: center;
+  padding: 30px 20px;
+  background: white;
 }
-
+.feature span {
+  font-size: 30px;
+}
 .feature h3 {
-  font-family:'Playfair Display',serif;
-  font-size:21px;
-  margin-bottom:10px;
+  font-family: 'Playfair Display', serif;
+  margin: 12px 0;
 }
-
-/* VERMIETER */
-
-.host {
-  background:var(--cream);
-}
-
-.host-grid {
-  display:grid;
-  grid-template-columns:.85fr 1.15fr;
-  gap:65px;
-  align-items:center;
-  max-width:1100px;
-  margin:auto;
-}
-
-.host-photo {
-  width:100%;
-  height:560px;
-  object-fit:cover;
-  object-position:center 25%;
-  box-shadow:15px 15px 0 var(--green);
-}
-
-.host-text p {
-  margin-bottom:18px;
-}
-
-.host-signature {
-  font-family:'Playfair Display',serif;
-  font-size:23px;
-  color:var(--green);
-  margin-top:25px;
-}
-
-/* GALERIE */
-
-.gallery-section {
-  text-align:center;
-}
-
-.gallery {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:15px;
-  margin-top:40px;
-}
-
-.gallery img {
-  width:100%;
-  height:270px;
-  object-fit:cover;
-  transition:transform .3s;
-}
-
-.gallery img:hover {
-  transform:scale(1.025);
-}
-
-/* WELLNESS */
-
 .wellness {
-  background:var(--dark);
-  color:white;
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:65px;
-  align-items:center;
+  background: var(--green);
+  color: white;
 }
-
-.wellness img {
-  width:100%;
-  height:460px;
-  object-fit:cover;
+.wellness-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  align-items: center;
 }
-
+.wellness-grid img {
+  height: 480px;
+}
 .wellness p {
-  color:#d0d5cd;
-  margin-bottom:15px;
+  color: #e0e5dc;
 }
-
-.list {
-  list-style:none;
-  margin-top:20px;
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: 40px;
 }
-
-.list li {
-  padding:10px 0;
-  border-bottom:1px solid #ddd;
+.gallery img {
+  height: 270px;
+  transition: .3s;
 }
-
-.list li:before {
-  content:"✦ ";
-  color:var(--gold);
+.gallery img:hover {
+  transform: scale(1.02);
 }
-
-/* BUCHUNG */
-
+.host {
+  background: #eeece4;
+}
+.host-grid {
+  display: grid;
+  grid-template-columns: .85fr 1.15fr;
+  gap: 65px;
+  align-items: center;
+}
+.host-photo {
+  height: 550px;
+  object-position: center 30%;
+}
+.host-text p {
+  margin-bottom: 18px;
+  color: #5e625a;
+}
+.signature {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  color: var(--green);
+  margin-top: 25px;
+}
+/* BOOKUNGSKALENDER */
 .booking {
-  background:var(--cream);
+  background: white;
 }
-
-.booking-wrap {
-  max-width:850px;
-  margin:35px auto 0;
-  background:var(--white);
-  padding:35px;
-  box-shadow:0 12px 40px #00000009;
-}
-
 .booking-intro {
-  text-align:center;
-  margin-bottom:30px;
+  text-align: center;
+  margin-bottom: 45px;
 }
-
-.booking-grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:20px;
+.calendar-box {
+  max-width: 680px;
+  margin: auto;
+  padding: 30px;
+  background: var(--cream);
+  border: 1px solid #e4e0d5;
 }
-
-.field {
-  display:flex;
-  flex-direction:column;
-  gap:8px;
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
 }
-
-.field label {
-  font-weight:600;
-  font-size:14px;
+.calendar-header h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
 }
-
-.field input,
-.field select {
-  width:100%;
-  padding:15px;
-  border:1px solid #d5d4cb;
-  background:white;
-  color:var(--dark);
-  font:inherit;
-  border-radius:0;
+.calendar-header button {
+  background: var(--green);
+  color: white;
+  border: none;
+  padding: 10px 15px;
 }
-
-.field input:focus,
-.field select:focus {
-  outline:2px solid var(--green);
-  outline-offset:2px;
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 7px;
+  text-align: center;
 }
-
-.booking-summary {
-  margin-top:25px;
-  padding:20px;
-  background:var(--cream);
+.weekday {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 10px 0;
+  color: var(--muted);
 }
-
-.booking-summary p {
-  margin:5px 0;
+.day {
+  border: 1px solid #e2dfd5;
+  background: white;
+  min-height: 45px;
+  color: var(--dark);
 }
-
-.booking button {
-  width:100%;
-  margin-top:20px;
+.day:disabled {
+  color: #c9c9c9;
+  background: #f1f0eb;
+  cursor: default;
 }
-
-.booking-note {
-  font-size:12px;
-  color:#686d65;
-  margin-top:15px;
+.day.selected {
+  background: var(--green);
+  color: white;
+  border-color: var(--green);
 }
-
-.booking-status {
-  margin-top:15px;
-  font-size:14px;
-  font-weight:600;
+.day.in-range {
+  background: #dce5d8;
+  border-color: #dce5d8;
 }
-
+.day.today {
+  outline: 2px solid var(--gold);
+}
+.calendar-info {
+  margin-top: 25px;
+  padding: 20px;
+  background: white;
+  font-size: 14px;
+}
+.calendar-info p {
+  margin: 5px 0;
+}
+.booking-form {
+  margin-top: 25px;
+}
+.booking-form label {
+  display: block;
+  margin: 14px 0 6px;
+  font-weight: 600;
+}
+.booking-form input,
+.booking-form textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d5d2c8;
+  background: white;
+  font: inherit;
+}
+.booking-form textarea {
+  min-height: 90px;
+}
+.booking-form button {
+  width: 100%;
+}
 .contact {
-  background:var(--white);
-  text-align:center;
+  background: var(--green);
+  color: white;
+  text-align: center;
 }
-
 .contact p {
-  max-width:600px;
-  margin:20px auto;
+  color: #dce2d9;
 }
-
 footer {
-  background:#182019;
-  color:white;
-  text-align:center;
-  padding:50px 20px;
+  padding: 30px 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
 }
-
-footer .logo {
-  margin-bottom:10px;
-}
-
-footer p {
-  color:#c2c9c0;
-  font-size:13px;
-  margin-top:8px;
-}
-
-/* IPHONE */
-
-@media(max-width:750px) {
-
-  nav {
-    padding:14px 4%;
-    flex-wrap:wrap;
-    gap:10px;
+@media(max-width: 760px) {
+  .nav-links {
+    gap: 12px;
+    font-size: 12px;
   }
-
   .logo {
-    font-size:23px;
+    font-size: 24px;
   }
-
-  nav .links {
-    width:100%;
-    justify-content:space-between;
-    gap:8px;
-  }
-
-  nav a {
-    font-size:12px;
-  }
-
   .hero {
-    min-height:570px;
-    padding:55px 7%;
-    background-position:center;
+    min-height: 570px;
   }
-
   section {
-    padding:65px 7%;
+    padding: 70px 0;
   }
-
-  .intro,
-  .wellness,
-  .interior,
+  .features {
+    grid-template-columns: 1fr;
+  }
+  .wellness-grid,
   .host-grid {
-    grid-template-columns:1fr;
-    gap:35px;
+    grid-template-columns: 1fr;
+    gap: 30px;
   }
-
+  .wellness-grid img {
+    height: 320px;
+  }
   .host-photo {
-    height:450px;
-    max-width:100%;
-    object-position:center 25%;
+    height: 420px;
   }
-
-  .feature-grid {
-    grid-template-columns:1fr 1fr;
-    gap:22px;
-  }
-
   .gallery {
-    grid-template-columns:1fr 1fr;
-    gap:10px;
+    grid-template-columns: 1fr 1fr;
   }
-
   .gallery img {
-    height:190px;
+    height: 180px;
   }
-
-  .intro img,
-  .wellness img,
-  .interior img {
-    height:320px;
+  .calendar-box {
+    padding: 15px;
   }
-
-  .booking-wrap {
-    padding:22px;
-  }
-
-  .booking-grid {
-    grid-template-columns:1fr;
+  .day {
+    min-height: 39px;
   }
 }
-
-@media(max-width:390px) {
-  nav a {
-    font-size:11px;
+@media(max-width: 390px) {
+  .nav-links {
+    gap: 8px;
+    font-size: 11px;
   }
-
-  .gallery img {
-    height:155px;
+  .logo {
+    font-size: 21px;
+    letter-spacing: 1px;
   }
 }
 </style>
 </head>
-
 <body>
-
-<!-- NAVIGATION -->
-
-<nav>
-  <div class="logo">WALDZEIT</div>
-
-  <div class="links">
-    <a href="#haus">Haus</a>
-    <a href="#ueber-mich">Über mich</a>
-    <a href="#wellness">Wellness</a>
-    <a href="#galerie">Galerie</a>
-    <a href="#buchung">Buchung</a>
-  </div>
-</nav>
-
-<!-- STARTSEITE -->
-
-<header class="hero">
-  <div class="hero-content">
-
-    <div class="eyebrow">
-      Ferienhaus · Sauna · Wellness
-    </div>
-
-    <h1>
-      Raus aus dem Alltag.<br>
-      Rein in die WALDZEIT.
-    </h1>
-
-    <p>
-      Dein besonderer Rückzugsort inmitten der Natur.
-      Genieße Ruhe, Komfort und deinen ganz privaten Wellnessmoment.
-    </p>
-
-    <a href="#buchung" class="btn">
-      Auszeit anfragen
-    </a>
-
+<header>
+  <div class="container">
+    <nav>
+      <a class="logo" href="#start">WALDZEIT</a>
+      <div class="nav-links">
+        <a href="#haus">Haus</a>
+        <a href="#wellness">Wellness</a>
+        <a href="#galerie">Galerie</a>
+        <a href="#kontakt">Kontakt</a>
+      </div>
+    </nav>
   </div>
 </header>
-
+<main>
+<!-- STARTSEITE -->
+<div class="hero" id="start">
+  <div class="container hero-content">
+    <div class="eyebrow">Dein Rückzugsort in der Natur</div>
+    <h1>WALDZEIT.<br>Einfach ankommen.</h1>
+    <p>
+      Durchatmen, abschalten und neue Energie tanken.
+      Genieße besondere Momente in deinem privaten
+      Ferienhaus mit Sauna und Badefass.
+    </p>
+    <a class="btn" href="#buchung">Aufenthalt anfragen</a>
+  </div>
+</div>
 <!-- HAUS -->
-
-<section class="intro" id="haus">
-
-  <div>
-
-    <div class="eyebrow">
-      Willkommen bei WALDZEIT
+<section id="haus">
+  <div class="container">
+    <div class="intro">
+      <div class="eyebrow">Willkommen bei WALDZEIT</div>
+      <h2 class="section-title">Ein Ort zum Wohlfühlen</h2>
+      <p>
+        Ob gemütliche Stunden im Wohnbereich, ein Kaffee
+        auf der Terrasse oder ein entspannter Wellnessabend –
+        WALDZEIT macht besondere Momente möglich.
+      </p>
     </div>
-
-    <h2>Dein Ort zum Durchatmen.</h2>
-
-    <p>
-      Modernes Design, natürliche Materialien und eine
-      entspannte Atmosphäre. Hier kannst du den Alltag
-      hinter dir lassen und neue Energie tanken.
-    </p>
-
-    <p>
-      Ob gemütliche Stunden im Wohnbereich, ein Kaffee
-      auf der Terrasse oder ein entspannter Wellnessabend –
-      WALDZEIT macht besondere Momente möglich.
-    </p>
-
-    <a href="#buchung" class="btn">
-      Jetzt entdecken
-    </a>
-
-  </div>
-
-  <img src="./terrasse-aussicht.webp"
-       alt="Terrasse mit Aussicht">
-
-</section>
-
-<!-- AUSSTATTUNG -->
-
-<section class="features">
-
-  <div class="eyebrow">Deine Auszeit</div>
-
-  <h2>Alles für dein Wohlbefinden.</h2>
-
-  <div class="feature-grid">
-
-    <div class="feature">
-      <h3>Private Sauna</h3>
-      <p>Wohltuende Wärme und Entspannung.</p>
-    </div>
-
-    <div class="feature">
-      <h3>Badefass</h3>
-      <p>Ein besonderes Badeerlebnis unter freiem Himmel.</p>
-    </div>
-
-    <div class="feature">
-      <h3>Modernes Wohnen</h3>
-      <p>Gemütlichkeit und stilvolles Ambiente.</p>
-    </div>
-
-    <div class="feature">
-      <h3>Natur</h3>
-      <p>Grüne Ausblicke und Ruhe genießen.</p>
-    </div>
-
-  </div>
-
-</section>
-
-<!-- ÜBER DEN VERMIETER -->
-
-<section class="host" id="ueber-mich">
-
-  <div class="host-grid">
-
-    <div>
-      <img
-        src="./vermieter.jpg"
-        alt="Dein Gastgeber bei WALDZEIT"
-        class="host-photo"
-        loading="lazy">
-    </div>
-
-    <div class="host-text">
-
-      <div class="eyebrow">
-        Persönlich für dich da
+    <div class="features">
+      <div class="feature">
+        <span>🏡</span>
+        <h3>Gemütlichkeit</h3>
+        <p>Ein liebevoll gestaltetes Ferienhaus zum Entspannen.</p>
       </div>
-
-      <h2>Schön, dass du da bist!</h2>
-
-      <p>
-        Ich bin dein Gastgeber bei WALDZEIT.
-      </p>
-
-      <p>
-        Für mich ist WALDZEIT mehr als nur ein Ferienhaus.
-        Es ist ein Ort, an dem man zur Ruhe kommen,
-        neue Kraft tanken und die schönen Momente
-        des Lebens genießen kann.
-      </p>
-
-      <p>
-        Mit viel Liebe zum Detail habe ich diesen
-        besonderen Rückzugsort gestaltet. Mir liegt
-        besonders am Herzen, dass sich meine Gäste
-        vom ersten Moment an willkommen fühlen und
-        ihren Aufenthalt in vollen Zügen genießen können.
-      </p>
-
-      <p>
-        Ob entspannte Stunden in der privaten Sauna,
-        ein gemütlicher Abend im Badefass oder einfach
-        die Ruhe auf der Terrasse – ich möchte dir
-        einen Aufenthalt ermöglichen, an den du
-        gerne zurückdenkst.
-      </p>
-
-      <p>
-        Ich freue mich darauf, dich als Gast bei
-        WALDZEIT begrüßen zu dürfen!
-      </p>
-
-      <div class="host-signature">
-        Herzliche Grüße<br>
-        Dein WALDZEIT-Gastgeber
+      <div class="feature">
+        <span>🌿</span>
+        <h3>Natur genießen</h3>
+        <p>Ruhe, Grün und eine schöne Aussicht.</p>
       </div>
-
+      <div class="feature">
+        <span>✨</span>
+        <h3>Auszeit erleben</h3>
+        <p>Den Alltag hinter sich lassen und neue Kraft tanken.</p>
+      </div>
     </div>
-
   </div>
-
 </section>
-
-<!-- GALERIE -->
-
-<section class="gallery-section" id="galerie">
-
-  <div class="eyebrow">Einblicke</div>
-
-  <h2>Entdecke WALDZEIT.</h2>
-
-  <p>
-    Ein kleiner Rundgang durch dein Ferienhaus.
-  </p>
-
-  <div class="gallery">
-
-    <img src="./haus-aussen.webp"
-         alt="Ferienhaus von außen"
-         loading="lazy">
-
-    <img src="./terrasse-aussicht.webp"
-         alt="Terrasse mit Aussicht"
-         loading="lazy">
-
-    <img src="./sauna-aussen.webp"
-         alt="Sauna von außen"
-         loading="lazy">
-
-    <img src="./sauna-badefass-tag.webp"
-         alt="Badefass und Sauna"
-         loading="lazy">
-
-    <img src="./kueche-treppe.webp"
-         alt="Küche und Treppe"
-         loading="lazy">
-
-    <img src="./schlafzimmer.webp"
-         alt="Schlafzimmer"
-         loading="lazy">
-
-    <img src="./detail-deko.webp"
-         alt="Liebevolle Dekoration"
-         loading="lazy">
-
-    <img src="./wellness-detail.webp"
-         alt="Wellnessbereich"
-         loading="lazy">
-
-  </div>
-
-</section>
-
 <!-- WELLNESS -->
-
 <section class="wellness" id="wellness">
-
-  <img src="./sauna-badefass-tag.webp"
-       alt="Badefass und private Sauna"
-       loading="lazy">
-
-  <div>
-
-    <div class="eyebrow">Dein privater Spa</div>
-
-    <h2>Wellness. Ganz privat.</h2>
-
-    <p>
-      Erlebe die wohltuende Wärme der Sauna und
-      entspanne anschließend im Badefass.
-    </p>
-
-    <p>
-      Genieße deine persönliche Auszeit – wann immer
-      du möchtest. Hier gehört die Zeit ganz dir.
-    </p>
-
-    <a href="#buchung" class="btn">
-      Jetzt anfragen
-    </a>
-
-  </div>
-
-</section>
-
-<!-- INNENBEREICH -->
-
-<section class="interior">
-
-  <img src="./kueche-treppe.webp"
-       alt="Modernes Wohnambiente"
-       loading="lazy">
-
-  <div>
-
-    <div class="eyebrow">Mit Liebe eingerichtet</div>
-
-    <h2>Ankommen und wohlfühlen.</h2>
-
-    <p>
-      Helle Räume, warme Holztöne und ausgewählte Details
-      machen WALDZEIT zu deinem gemütlichen Zuhause auf Zeit.
-    </p>
-
-    <ul class="list">
-      <li>Offener Wohn- und Essbereich</li>
-      <li>Moderne Küche</li>
-      <li>Gemütlicher Schlafbereich</li>
-      <li>Überdachte Terrasse</li>
-      <li>Private Sauna und Badefass</li>
-    </ul>
-
-  </div>
-
-</section>
-
-<!-- BUCHUNGSKALENDER -->
-
-<section class="booking" id="buchung">
-
-  <div class="booking-intro">
-
-    <div class="eyebrow">
-      Deine persönliche Auszeit
+  <div class="container wellness-grid">
+    <div>
+      <div class="eyebrow">Deine private Wohlfühlwelt</div>
+      <h2 class="section-title">Wellness unter freiem Himmel</h2>
+      <p>
+        Gönn dir eine Auszeit in der eigenen Sauna und
+        genieße anschließend entspannte Stunden im warmen
+        Badefass. Besonders am Abend entsteht eine
+        einzigartige Atmosphäre.
+      </p>
+      <p style="margin-top:20px">
+        Ob Sommer oder Winter – hier steht Entspannung
+        an erster Stelle.
+      </p>
+      <a href="#buchung" class="btn">Auszeit anfragen</a>
     </div>
-
-    <h2>Finde deine WALDZEIT.</h2>
-
-    <p>
-      Wähle deinen gewünschten Reisezeitraum und
-      sende uns deine unverbindliche Buchungsanfrage.
-    </p>
-
+    <img src="./sauna-aussen.webp" alt="Sauna im Außenbereich">
   </div>
-
-  <div class="booking-wrap">
-
-    <form id="bookingForm">
-
-      <div class="booking-grid">
-
-        <div class="field">
-          <label for="arrival">Anreise</label>
-          <input type="date"
-                 id="arrival"
-                 required>
-        </div>
-
-        <div class="field">
-          <label for="departure">Abreise</label>
-          <input type="date"
-                 id="departure"
-                 required>
-        </div>
-
-        <div class="field">
-          <label for="guests">Anzahl der Gäste</label>
-
-          <select id="guests" required>
-            <option value="1">1 Person</option>
-            <option value="2" selected>2 Personen</option>
-            <option value="3">3 Personen</option>
-            <option value="4">4 Personen</option>
-            <option value="5">5 Personen</option>
-            <option value="6">6 Personen</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label for="name">Dein Name</label>
-
-          <input type="text"
-                 id="name"
-                 placeholder="Vor- und Nachname"
-                 autocomplete="name"
-                 required>
-        </div>
-
-        <div class="field">
-          <label for="email">Deine E-Mail-Adresse</label>
-
-          <input type="email"
-                 id="email"
-                 placeholder="name@beispiel.de"
-                 autocomplete="email"
-                 required>
-        </div>
-
+</section>
+<!-- GALERIE -->
+<section id="galerie">
+  <div class="container">
+    <div class="intro">
+      <div class="eyebrow">Ein kleiner Einblick</div>
+      <h2 class="section-title">Entdecke WALDZEIT</h2>
+      <p>
+        Schau dich um und entdecke die besonderen Details
+        unseres Ferienhauses.
+      </p>
+    </div>
+    <div class="gallery">
+      <img src="./haus-aussen.webp" alt="Ferienhaus von außen">
+      <img src="./terrasse-aussicht.webp" alt="Terrasse mit Aussicht">
+      <img src="./kueche-treppe.webp" alt="Küche und Treppe">
+      <img src="./schlafzimmer.webp" alt="Schlafzimmer">
+      <img src="./sauna-aussen.webp" alt="Sauna außen">
+      <img src="./sauna-badefass-tag.webp" alt="Sauna und Badefass">
+      <img src="./wellness-detail.webp" alt="Wellnessbereich">
+      <img src="./detail-deko.webp" alt="Liebevolle Dekoration">
+    </div>
+  </div>
+</section>
+<!-- VERMIETER -->
+<section class="host" id="vermieter">
+  <div class="container host-grid">
+    <img
+      src="./vermieter-bearbeitet.jpg"
+      alt="Dein Gastgeber bei WALDZEIT"
+      class="host-photo"
+      loading="lazy"
+    >
+    <div>
+      <div class="eyebrow">Persönlich für dich da</div>
+      <h2 class="section-title">Dein Gastgeber</h2>
+      <p>
+        Hallo und herzlich willkommen bei WALDZEIT!
+      </p>
+      <p>
+        Ich bin dein Gastgeber und freue mich sehr,
+        dich in meinem Ferienhaus begrüßen zu dürfen.
+        Mit WALDZEIT habe ich einen besonderen Ort
+        geschaffen, an dem du den Alltag hinter dir
+        lassen und einfach einmal durchatmen kannst.
+      </p>
+      <p>
+        Mir ist wichtig, dass du dich vom ersten Moment
+        an wohlfühlst. Eine gemütliche Atmosphäre,
+        liebevolle Details und ein besonderer Wellnessbereich
+        sollen deinen Aufenthalt unvergesslich machen.
+      </p>
+      <p>
+        Bei Fragen oder Wünschen bin ich gerne für dich da.
+        Ich freue mich darauf, dich kennenzulernen!
+      </p>
+      <div class="signature">Dein Gastgeber</div>
+      <strong>WALDZEIT</strong>
+    </div>
+  </div>
+</section>
+<!-- BUCHUNGSKALENDER -->
+<section class="booking" id="buchung">
+  <div class="container">
+    <div class="booking-intro">
+      <div class="eyebrow">Deine Auszeit beginnt hier</div>
+      <h2 class="section-title">Finde deinen Wunschtermin</h2>
+      <p>
+        Wähle deinen gewünschten An- und Abreisetag
+        und sende mir anschließend deine Anfrage.
+      </p>
+    </div>
+    <div class="calendar-box">
+      <div class="calendar-header">
+        <button type="button" id="prevMonth" aria-label="Vorheriger Monat">←</button>
+        <h3 id="monthTitle"></h3>
+        <button type="button" id="nextMonth" aria-label="Nächster Monat">→</button>
       </div>
-
-      <div class="booking-summary">
-
-        <p><strong>Dein gewünschter Aufenthalt</strong></p>
-
-        <p id="summary">
-          Bitte wähle deine An- und Abreise.
+      <div class="calendar-grid" id="calendar">
+        <div class="weekday">Mo</div>
+        <div class="weekday">Di</div>
+        <div class="weekday">Mi</div>
+        <div class="weekday">Do</div>
+        <div class="weekday">Fr</div>
+        <div class="weekday">Sa</div>
+        <div class="weekday">So</div>
+      </div>
+      <div class="calendar-info">
+        <p><strong>Anreise:</strong> <span id="arrival">Bitte auswählen</span></p>
+        <p><strong>Abreise:</strong> <span id="departure">Bitte auswählen</span></p>
+        <p><strong>Aufenthalt:</strong> <span id="nights">–</span></p>
+        <p style="margin-top:12px;color:#777">
+          Die ausgewählten Termine sind zunächst unverbindlich.
+          Die Verfügbarkeit wird persönlich bestätigt.
         </p>
-
       </div>
-
-      <button type="submit" class="btn">
-        Buchungsanfrage senden
-      </button>
-
-      <p class="booking-note">
-        Deine Anfrage ist unverbindlich. Eine Buchung
-        kommt erst nach persönlicher Bestätigung zustande.
-      </p>
-
-      <p class="booking-status"
-         id="bookingStatus"
-         aria-live="polite">
-      </p>
-
-    </form>
-
+      <form class="booking-form" id="bookingForm">
+        <label for="guestName">Dein Name</label>
+        <input id="guestName" name="name" required>
+        <label for="guestEmail">Deine E-Mail-Adresse</label>
+        <input id="guestEmail" name="email" type="email" required>
+        <label for="guestPersons">Anzahl der Gäste</label>
+        <input id="guestPersons" name="persons" type="number" min="1" max="10" value="2" required>
+        <label for="guestMessage">Deine Nachricht (optional)</label>
+        <textarea id="guestMessage" name="message"
+          placeholder="Ich freue mich auf meine Auszeit bei WALDZEIT ..."></textarea>
+        <button type="submit" class="btn">
+          Buchungsanfrage vorbereiten
+        </button>
+      </form>
+    </div>
   </div>
-
 </section>
-
 <!-- KONTAKT -->
-
 <section class="contact" id="kontakt">
-
-  <div class="eyebrow">
-    Wir freuen uns auf dich
+  <div class="container">
+    <div class="eyebrow">Wir freuen uns auf dich</div>
+    <h2 class="section-title">Deine WALDZEIT beginnt hier.</h2>
+    <p>
+      Du hast Fragen oder möchtest deinen Aufenthalt planen?
+      Schreib mir gerne eine Nachricht.
+    </p>
+    <a class="btn" href="#buchung">Jetzt Aufenthalt anfragen</a>
   </div>
-
-  <h2>Deine WALDZEIT beginnt hier.</h2>
-
-  <p>
-    Du möchtest deinen Aufenthalt planen oder hast
-    Fragen zu unserem Ferienhaus?
-    Ich freue mich auf deine Nachricht.
-  </p>
-
-  <a class="btn" href="#buchung">
-    Aufenthalt anfragen
-  </a>
-
 </section>
-
-<!-- FOOTER -->
-
+</main>
 <footer>
-
-  <div class="logo">WALDZEIT</div>
-
-  <p>
-    Raus aus dem Alltag. Rein in die WALDZEIT.
-  </p>
-
-  <p>
-    © 2026 WALDZEIT · Ferienhaus & Wellness
-  </p>
-
+  <div class="container">
+    <p>© <span id="year"></span> WALDZEIT – Ferienhaus & Wellness</p>
+    <p>Mit Liebe gestaltet für deine Auszeit.</p>
+  </div>
 </footer>
-
-<!-- KALENDER-FUNKTION -->
-
 <script>
-
-const arrival = document.getElementById('arrival');
-const departure = document.getElementById('departure');
-const guests = document.getElementById('guests');
-const summary = document.getElementById('summary');
-const form = document.getElementById('bookingForm');
-const status = document.getElementById('bookingStatus');
-
-function localDate(date) {
-  const year = date.getFullYear();
-  const month = String(date.getMonth()+1).padStart(2,'0');
-  const day = String(date.getDate()).padStart(2,'0');
-
-  return `${year}-${month}-${day}`;
+const calendar = document.getElementById("calendar");
+const monthTitle = document.getElementById("monthTitle");
+let displayedMonth = new Date();
+displayedMonth.setDate(1);
+let arrivalDate = null;
+let departureDate = null;
+const today = new Date();
+today.setHours(0, 0, 0, 0);
+const formatter = new Intl.DateTimeFormat("de-DE", {
+  day: "2-digit",
+  month: "2-digit",
+  year: "numeric"
+});
+function dateKey(date) {
+  return [
+    date.getFullYear(),
+    String(date.getMonth() + 1).padStart(2, "0"),
+    String(date.getDate()).padStart(2, "0")
+  ].join("-");
 }
-
-const today = localDate(new Date());
-
-arrival.min = today;
-departure.min = today;
-
-function updateBooking() {
-
-  const start = arrival.value;
-  const end = departure.value;
-
-  if (start) {
-    departure.min = start;
+function renderCalendar() {
+  calendar.querySelectorAll(".day").forEach(day => day.remove());
+  const year = displayedMonth.getFullYear();
+  const month = displayedMonth.getMonth();
+  monthTitle.textContent = new Intl.DateTimeFormat("de-DE", {
+    month: "long",
+    year: "numeric"
+  }).format(displayedMonth);
+  const firstDay = new Date(year, month, 1);
+  let offset = (firstDay.getDay() + 6) % 7;
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  for (let i = 0; i < offset; i++) {
+    const empty = document.createElement("div");
+    calendar.appendChild(empty);
   }
-
-  if (start && end && end <= start) {
-    departure.value = '';
+  for (let day = 1; day <= daysInMonth; day++) {
+    const date = new Date(year, month, day);
+    date.setHours(0, 0, 0, 0);
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "day";
+    button.textContent = day;
+    const key = dateKey(date);
+    if (date.getTime() < today.getTime()) {
+      button.disabled = true;
+    }
+    if (date.getTime() === today.getTime()) {
+      button.classList.add("today");
+    }
+    if (
+      arrivalDate &&
+      key === dateKey(arrivalDate)
+    ) {
+      button.classList.add("selected");
+    }
+    if (
+      departureDate &&
+      key === dateKey(departureDate)
+    ) {
+      button.classList.add("selected");
+    }
+    if (
+      arrivalDate &&
+      departureDate &&
+      date > arrivalDate &&
+      date < departureDate
+    ) {
+      button.classList.add("in-range");
+    }
+    button.addEventListener("click", () => selectDate(date));
+    calendar.appendChild(button);
   }
-
-  if (arrival.value && departure.value) {
-
-    const nights = Math.round(
-      (
-        new Date(departure.value+'T12:00:00') -
-        new Date(arrival.value+'T12:00:00')
-      ) / 86400000
-    );
-
-    summary.textContent =
-      `${arrival.value} bis ${departure.value} · ` +
-      `${nights} Übernachtung(en) · ${guests.value} Gäste`;
-
+}
+function selectDate(date) {
+  if (!arrivalDate || departureDate || date <= arrivalDate) {
+    arrivalDate = date;
+    departureDate = null;
   } else {
-
-    summary.textContent =
-      'Bitte wähle deine An- und Abreise.';
-
+    departureDate = date;
   }
+  updateBookingInfo();
+  renderCalendar();
 }
-
-arrival.addEventListener('change',updateBooking);
-departure.addEventListener('change',updateBooking);
-guests.addEventListener('change',updateBooking);
-
-form.addEventListener('submit',function(event) {
-
+function updateBookingInfo() {
+  document.getElementById("arrival").textContent =
+    arrivalDate ? formatter.format(arrivalDate) : "Bitte auswählen";
+  document.getElementById("departure").textContent =
+    departureDate ? formatter.format(departureDate) : "Bitte auswählen";
+  let numberOfNights = "–";
+  if (arrivalDate && departureDate) {
+    numberOfNights = Math.round(
+      (departureDate - arrivalDate) / 86400000
+    ) + " Nächte";
+  }
+  document.getElementById("nights").textContent = numberOfNights;
+}
+document.getElementById("prevMonth").addEventListener("click", () => {
+  const previous = new Date(
+    displayedMonth.getFullYear(),
+    displayedMonth.getMonth() - 1,
+    1
+  );
+  const currentMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+  if (previous >= currentMonth) {
+    displayedMonth = previous;
+    renderCalendar();
+  }
+});
+document.getElementById("nextMonth").addEventListener("click", () => {
+  displayedMonth = new Date(
+    displayedMonth.getFullYear(),
+    displayedMonth.getMonth() + 1,
+    1
+  );
+  renderCalendar();
+});
+document.getElementById("bookingForm").addEventListener("submit", event => {
   event.preventDefault();
-
-  if (!form.reportValidity()) return;
-
-  if (departure.value <= arrival.value) {
-
-    status.textContent =
-      'Bitte wähle eine Abreise nach deiner Anreise.';
-
+  if (!arrivalDate || !departureDate) {
+    alert("Bitte wähle zuerst deinen Anreise- und Abreisetag aus.");
     return;
   }
-
-  const nights = Math.round(
-    (
-      new Date(departure.value+'T12:00:00') -
-      new Date(arrival.value+'T12:00:00')
-    ) / 86400000
-  );
-
-  const subject = encodeURIComponent(
-    'Buchungsanfrage WALDZEIT'
-  );
-
+  const name = document.getElementById("guestName").value;
+  const email = document.getElementById("guestEmail").value;
+  const persons = document.getElementById("guestPersons").value;
+  const message = document.getElementById("guestMessage").value;
+  const subject = encodeURIComponent("Buchungsanfrage WALDZEIT");
   const body = encodeURIComponent(
-
-    'Hallo WALDZEIT-Team,\n\n' +
-
-    'ich interessiere mich für einen Aufenthalt.\n\n' +
-
-    'Name: ' +
-    document.getElementById('name').value + '\n' +
-
-    'E-Mail: ' +
-    document.getElementById('email').value + '\n' +
-
-    'Anreise: ' + arrival.value + '\n' +
-
-    'Abreise: ' + departure.value + '\n' +
-
-    'Übernachtungen: ' + nights + '\n' +
-
-    'Gäste: ' + guests.value + '\n\n' +
-
-    'Ich freue mich auf eure Rückmeldung.\n'
-
+    "Hallo WALDZEIT,\n\n" +
+    "ich möchte gerne einen Aufenthalt anfragen.\n\n" +
+    "Name: " + name + "\n" +
+    "E-Mail: " + email + "\n" +
+    "Gäste: " + persons + "\n" +
+    "Anreise: " + formatter.format(arrivalDate) + "\n" +
+    "Abreise: " + formatter.format(departureDate) + "\n\n" +
+    "Nachricht: " + message
   );
-
-  /*
-    HIER DEINE ECHTE E-MAIL-ADRESSE EINTRAGEN.
-  */
-
-  const emailAddress = 'DEINE-EMAIL@BEISPIEL.DE';
-
-  status.textContent =
-    'Dein E-Mail-Programm wird geöffnet.';
-
+  // HIER DEINE E-MAIL-ADRESSE EINTRAGEN:
+  const hostEmail = "DEINE-EMAIL-ADRESSE-HIER";
+  if (hostEmail === "DEINE-EMAIL-ADRESSE-HIER") {
+    alert("Bitte trage zuerst deine Gastgeber-E-Mail-Adresse im Code ein.");
+    return;
+  }
   window.location.href =
-    'mailto:' + emailAddress +
-    '?subject=' + subject +
-    '&body=' + body;
-
+    "mailto:" + hostEmail +
+    "?subject=" + subject +
+    "&body=" + body;
 });
-
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+renderCalendar();
 </script>
-
 </body>
 </html>
