@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>WALDZEIT – Ferienhaus & Wellness</title>
-<meta name="description" content="WALDZEIT – Dein stilvolles Ferienhaus mit privater Sauna, Badefass und traumhafter Terrasse.">
+<meta name="description" content="Dein besonderer Rückzugsort mit privater Sauna, Badefass und traumhafter Terrasse.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,7 +29,7 @@
 
 html {
   scroll-behavior:smooth;
-  scroll-padding-top:80px;
+  scroll-padding-top:85px;
 }
 
 body {
@@ -116,6 +116,9 @@ nav a {
   color:white;
   text-decoration:none;
   margin-top:22px;
+  border:0;
+  cursor:pointer;
+  font:inherit;
   transition:.3s;
 }
 
@@ -228,8 +231,88 @@ h2 {
   color:var(--gold);
 }
 
-.contact {
+/* BUCHUNGSKALENDER */
+
+.booking {
   background:var(--cream);
+}
+
+.booking-wrap {
+  max-width:850px;
+  margin:35px auto 0;
+  background:var(--white);
+  padding:35px;
+  box-shadow:0 12px 40px #00000009;
+}
+
+.booking-intro {
+  text-align:center;
+  margin-bottom:30px;
+}
+
+.booking-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+
+.field {
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.field label {
+  font-weight:600;
+  font-size:14px;
+}
+
+.field input,
+.field select {
+  width:100%;
+  padding:15px;
+  border:1px solid #d5d4cb;
+  background:white;
+  color:var(--dark);
+  font:inherit;
+  border-radius:0;
+}
+
+.field input:focus,
+.field select:focus {
+  outline:2px solid var(--green);
+  outline-offset:2px;
+}
+
+.booking-summary {
+  margin-top:25px;
+  padding:20px;
+  background:var(--cream);
+}
+
+.booking-summary p {
+  margin:5px 0;
+}
+
+.booking button {
+  width:100%;
+  margin-top:20px;
+}
+
+.booking-note {
+  font-size:12px;
+  color:#686d65;
+  margin-top:15px;
+}
+
+.booking-status {
+  margin-top:15px;
+  font-size:14px;
+  font-weight:600;
+}
+
+.contact {
+  background:var(--white);
   text-align:center;
 }
 
@@ -311,6 +394,14 @@ footer p {
   .interior img {
     height:320px;
   }
+
+  .booking-wrap {
+    padding:22px;
+  }
+
+  .booking-grid {
+    grid-template-columns:1fr;
+  }
 }
 
 @media(max-width:390px) {
@@ -338,7 +429,7 @@ footer p {
     <a href="#haus">Haus</a>
     <a href="#wellness">Wellness</a>
     <a href="#galerie">Galerie</a>
-    <a href="#kontakt">Kontakt</a>
+    <a href="#buchung">Buchung</a>
   </div>
 </nav>
 
@@ -356,7 +447,7 @@ footer p {
       Genieße Ruhe, Komfort und deinen ganz privaten Wellnessmoment.
     </p>
 
-    <a href="#haus" class="btn">Ferienhaus entdecken</a>
+    <a href="#buchung" class="btn">Auszeit anfragen</a>
   </div>
 </header>
 
@@ -379,12 +470,11 @@ footer p {
       WALDZEIT macht besondere Momente möglich.
     </p>
 
-    <a href="#kontakt" class="btn">Jetzt entdecken</a>
+    <a href="#buchung" class="btn">Jetzt entdecken</a>
   </div>
 
   <img src="./terrasse-aussicht.webp"
-       alt="Terrasse mit Aussicht"
-       loading="eager">
+       alt="Terrasse mit Aussicht">
 
 </section>
 
@@ -429,37 +519,21 @@ footer p {
 
   <div class="gallery">
 
-    <img src="./haus-aussen.webp"
-         alt="Ferienhaus von außen"
-         loading="lazy">
+    <img src="./haus-aussen.webp" alt="Ferienhaus von außen" loading="lazy">
 
-    <img src="./terrasse-aussicht.webp"
-         alt="Überdachte Terrasse mit Aussicht"
-         loading="lazy">
+    <img src="./terrasse-aussicht.webp" alt="Terrasse mit Aussicht" loading="lazy">
 
-    <img src="./sauna-aussen.webp"
-         alt="Sauna von außen"
-         loading="lazy">
+    <img src="./sauna-aussen.webp" alt="Sauna von außen" loading="lazy">
 
-    <img src="./sauna-badefass-tag.webp"
-         alt="Badefass und Sauna am Tag"
-         loading="lazy">
+    <img src="./sauna-badefass-tag.webp" alt="Badefass und Sauna" loading="lazy">
 
-    <img src="./kueche-treppe.webp"
-         alt="Küche und Treppe"
-         loading="lazy">
+    <img src="./kueche-treppe.webp" alt="Küche und Treppe" loading="lazy">
 
-    <img src="./schlafzimmer.webp"
-         alt="Schlafzimmer"
-         loading="lazy">
+    <img src="./schlafzimmer.webp" alt="Schlafzimmer" loading="lazy">
 
-    <img src="./detail-deko.webp"
-         alt="Liebevolle Dekoration"
-         loading="lazy">
+    <img src="./detail-deko.webp" alt="Liebevolle Dekoration" loading="lazy">
 
-    <img src="./wellness-detail.webp"
-         alt="Wellnessbereich"
-         loading="lazy">
+    <img src="./wellness-detail.webp" alt="Wellnessbereich" loading="lazy">
 
   </div>
 
@@ -487,7 +561,7 @@ footer p {
       du möchtest. Hier gehört die Zeit ganz dir.
     </p>
 
-    <a href="#kontakt" class="btn">Jetzt anfragen</a>
+    <a href="#buchung" class="btn">Jetzt anfragen</a>
 
   </div>
 
@@ -522,6 +596,93 @@ footer p {
 
 </section>
 
+<!-- BUCHUNGSKALENDER -->
+
+<section class="booking" id="buchung">
+
+  <div class="booking-intro">
+    <div class="eyebrow">Deine persönliche Auszeit</div>
+
+    <h2>Finde deine WALDZEIT.</h2>
+
+    <p>
+      Wähle deinen gewünschten Reisezeitraum und sende
+      uns deine unverbindliche Buchungsanfrage.
+    </p>
+  </div>
+
+  <div class="booking-wrap">
+
+    <form id="bookingForm">
+
+      <div class="booking-grid">
+
+        <div class="field">
+          <label for="arrival">Anreise</label>
+          <input type="date" id="arrival" required>
+        </div>
+
+        <div class="field">
+          <label for="departure">Abreise</label>
+          <input type="date" id="departure" required>
+        </div>
+
+        <div class="field">
+          <label for="guests">Anzahl der Gäste</label>
+          <select id="guests" required>
+            <option value="1">1 Person</option>
+            <option value="2" selected>2 Personen</option>
+            <option value="3">3 Personen</option>
+            <option value="4">4 Personen</option>
+            <option value="5">5 Personen</option>
+            <option value="6">6 Personen</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="name">Dein Name</label>
+          <input type="text"
+                 id="name"
+                 placeholder="Vor- und Nachname"
+                 autocomplete="name"
+                 required>
+        </div>
+
+        <div class="field">
+          <label for="email">Deine E-Mail-Adresse</label>
+          <input type="email"
+                 id="email"
+                 placeholder="name@beispiel.de"
+                 autocomplete="email"
+                 required>
+        </div>
+
+      </div>
+
+      <div class="booking-summary">
+        <p><strong>Dein gewünschter Aufenthalt</strong></p>
+        <p id="summary">Bitte wähle deine An- und Abreise.</p>
+      </div>
+
+      <button type="submit" class="btn">
+        Buchungsanfrage senden
+      </button>
+
+      <p class="booking-note">
+        Deine Anfrage ist unverbindlich. Eine Buchung kommt
+        erst nach persönlicher Bestätigung zustande.
+      </p>
+
+      <p class="booking-status"
+         id="bookingStatus"
+         aria-live="polite"></p>
+
+    </form>
+
+  </div>
+
+</section>
+
 <section class="contact" id="kontakt">
 
   <div class="eyebrow">Wir freuen uns auf dich</div>
@@ -535,8 +696,8 @@ footer p {
   </p>
 
   <a class="btn"
-     href="mailto:DEINE-EMAIL@BEISPIEL.DE?subject=Anfrage%20WALDZEIT">
-     Jetzt unverbindlich anfragen
+     href="#buchung">
+     Aufenthalt anfragen
   </a>
 
 </section>
@@ -550,6 +711,106 @@ footer p {
   <p>© 2026 WALDZEIT · Ferienhaus & Wellness</p>
 
 </footer>
+
+<script>
+const arrival = document.getElementById('arrival');
+const departure = document.getElementById('departure');
+const guests = document.getElementById('guests');
+const summary = document.getElementById('summary');
+const form = document.getElementById('bookingForm');
+const status = document.getElementById('bookingStatus');
+
+function localDate(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth()+1).padStart(2,'0');
+  const day = String(date.getDate()).padStart(2,'0');
+  return `${year}-${month}-${day}`;
+}
+
+const today = localDate(new Date());
+
+arrival.min = today;
+departure.min = today;
+
+function updateBooking() {
+  const start = arrival.value;
+  const end = departure.value;
+
+  if (start) {
+    departure.min = start;
+  }
+
+  if (start && end && end <= start) {
+    departure.value = '';
+  }
+
+  if (arrival.value && departure.value) {
+    const nights = Math.round(
+      (new Date(departure.value+'T12:00:00') -
+       new Date(arrival.value+'T12:00:00')) /
+       86400000
+    );
+
+    summary.textContent =
+      `${arrival.value} bis ${departure.value} · ` +
+      `${nights} Übernachtung(en) · ${guests.value} Gäste`;
+  } else {
+    summary.textContent =
+      'Bitte wähle deine An- und Abreise.';
+  }
+}
+
+arrival.addEventListener('change',updateBooking);
+departure.addEventListener('change',updateBooking);
+guests.addEventListener('change',updateBooking);
+
+form.addEventListener('submit',function(event) {
+  event.preventDefault();
+
+  if (!form.reportValidity()) return;
+
+  if (departure.value <= arrival.value) {
+    status.textContent =
+      'Bitte wähle eine Abreise nach deiner Anreise.';
+    return;
+  }
+
+  const nights = Math.round(
+    (new Date(departure.value+'T12:00:00') -
+     new Date(arrival.value+'T12:00:00')) /
+     86400000
+  );
+
+  const subject = encodeURIComponent(
+    'Buchungsanfrage WALDZEIT'
+  );
+
+  const body = encodeURIComponent(
+    'Hallo WALDZEIT-Team,\n\n' +
+    'ich interessiere mich für einen Aufenthalt.\n\n' +
+    'Name: ' + document.getElementById('name').value + '\n' +
+    'E-Mail: ' + document.getElementById('email').value + '\n' +
+    'Anreise: ' + arrival.value + '\n' +
+    'Abreise: ' + departure.value + '\n' +
+    'Übernachtungen: ' + nights + '\n' +
+    'Gäste: ' + guests.value + '\n\n' +
+    'Ich freue mich auf eure Rückmeldung.\n'
+  );
+
+  /*
+    HIER DEINE ECHTE E-MAIL-ADRESSE EINTRAGEN.
+  */
+  const emailAddress = 'DEINE-EMAIL@BEISPIEL.DE';
+
+  status.textContent =
+    'Dein E-Mail-Programm wird geöffnet.';
+
+  window.location.href =
+    'mailto:' + emailAddress +
+    '?subject=' + subject +
+    '&body=' + body;
+});
+</script>
 
 </body>
 </html>
