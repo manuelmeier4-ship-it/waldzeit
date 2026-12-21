@@ -6,519 +6,105 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="WALDZEIT – Dein gemütliches Ferienhaus in Kirchheim, Hessen. Erlebe Erholung, Sauna und Badefass inmitten der Natur.">
 <title>WALDZEIT | Dein Ferienhaus in Kirchheim</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-
 <style>
-:root {
- --green:#243e30;
- --dark:#172b20;
- --cream:#f6f4ed;
- --gold:#b69b65;
- --muted:#69766b;
+:root{--green:#243e30;--dark:#172b20;--cream:#f6f4ed;--gold:#b69b65;--muted:#69766b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--green);font-family:'DM Sans',sans-serif;line-height:1.7}
+a{color:inherit}
+header{height:76px;background:var(--green);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 6%;position:sticky;top:0;z-index:20}
+.logo{font-family:'Playfair Display',serif;font-size:27px;letter-spacing:5px;text-decoration:none}
+nav{display:flex;gap:22px;align-items:center}
+nav a{text-decoration:none;font-size:13px;color:white}
+nav a:hover{color:#d8c49b}
+.menu{display:none;background:none;border:0;color:white;font-size:25px}
+.hero{min-height:660px;background:linear-gradient(90deg,rgba(15,35,23,.72),rgba(15,35,23,.12)),url('./haus-aussen.webp') center/cover;display:flex;align-items:center;padding:70px 9%;color:white}
+.hero-content{max-width:650px}
+.eyebrow{text-transform:uppercase;letter-spacing:4px;font-size:12px;color:#e3d1a7}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:500;line-height:1.2}
+h1{font-size:clamp(48px,7vw,84px);margin:18px 0}
+.hero p{font-size:18px;max-width:520px}
+.btn{display:inline-block;background:var(--gold);color:#fff;padding:13px 25px;border-radius:3px;text-decoration:none;border:0;cursor:pointer;font:inherit;margin-top:18px}
+.btn:hover{background:#9e8350}
+section{padding:85px 8%}
+.section-head{text-align:center;max-width:720px;margin:0 auto 42px}
+.section-head h2{font-size:clamp(34px,4vw,48px);margin:10px 0}
+.section-head p{color:var(--muted)}
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.intro img{width:100%;height:440px;object-fit:cover}
+.intro h2{font-size:42px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.gallery img{width:100%;height:260px;object-fit:cover;cursor:pointer;transition:.25s}
+.gallery img:hover{filter:brightness(.85)}
+.wellness{background:var(--green);color:white}
+.wellness-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.wellness-grid img{width:100%;height:330px;object-fit:cover}
+.wellness-grid h3{font-size:27px;margin-bottom:5px}
+.seasons{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.season{background:#fff;padding:24px;text-align:center;border-bottom:3px solid var(--gold)}
+.season .symbol{font-size:35px}
+.season h3{font-size:23px}
+.guestbook{background:#eeeadd}
+.guest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.review{background:white;padding:25px}
+.stars{color:#b69b65;letter-spacing:3px}
+.host{display:grid;grid-template-columns:300px 1fr;gap:45px;align-items:center;max-width:900px;margin:auto}
+.host img{width:100%;height:350px;object-fit:cover}
+.booking{background:#eae7dc}
+.booking-box{max-width:800px;margin:auto;background:white;padding:35px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #d5d5ca;background:#fff;font:inherit;color:var(--green);border-radius:2px}
+label{display:block;font-size:13px;margin-bottom:5px}
+.field{margin-bottom:13px}
+.calendar{border:1px solid #deded5;padding:18px;margin:20px 0}
+.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.cal-head button{border:0;background:var(--green);color:white;padding:7px 12px;cursor:pointer}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal-grid span{font-size:12px;padding:5px 0;color:var(--muted)}
+.cal-grid button{border:0;background:#f3f2ed;padding:9px 2px;cursor:pointer;color:var(--green);border-radius:3px}
+.cal-grid button:disabled{opacity:.25;cursor:default}
+.cal-grid button.selected{background:var(--green);color:white}
+.cal-grid button.between{background:#e4e9e2}
+.payment-list{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:25px 0}
+.payment{background:white;border:1px solid #e3e1d8;padding:14px 20px;font-weight:700;color:#35443b;border-radius:4px}
+.map{width:100%;height:350px;border:0}
+.contact{background:var(--green);color:white;text-align:center}
+.contact a{color:white}
+footer{background:var(--dark);color:white;text-align:center;padding:30px 15px}
+footer a{color:white;margin:0 10px;text-decoration:none;font-size:13px}
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:100;align-items:center;justify-content:center}
+.lightbox.open{display:flex}
+.lightbox img{max-width:85vw;max-height:85vh;object-fit:contain}
+.lightbox button{position:absolute;background:transparent;border:0;color:white;font-size:38px;cursor:pointer;padding:15px}
+.lightbox .close{top:12px;right:20px}
+.lightbox .prev{left:10px}
+.lightbox .next{right:10px}
+@media(max-width:850px){
+ nav{display:none;position:absolute;top:76px;left:0;right:0;background:var(--green);padding:20px;flex-direction:column}
+ nav.show{display:flex}
+ .menu{display:block}
+ .intro,.wellness-grid,.host{grid-template-columns:1fr}
+ .gallery{grid-template-columns:1fr 1fr}
+ .seasons{grid-template-columns:1fr 1fr}
+ .guest-grid{grid-template-columns:1fr}
+ .hero{min-height:560px}
 }
-
-* {box-sizing:border-box}
-html {scroll-behavior:smooth}
-body {
- margin:0;
- background:var(--cream);
- color:var(--green);
- font-family:'DM Sans',sans-serif;
- line-height:1.7;
-}
-
-a {color:inherit}
-
-header {
- height:76px;
- background:var(--green);
- color:white;
- display:flex;
- align-items:center;
- justify-content:space-between;
- padding:0 6%;
- position:sticky;
- top:0;
- z-index:20;
-}
-
-.logo {
- font-family:'Playfair Display',serif;
- font-size:27px;
- letter-spacing:5px;
- text-decoration:none;
-}
-
-nav {
- display:flex;
- gap:22px;
- align-items:center;
-}
-
-nav a {
- text-decoration:none;
- font-size:13px;
- color:white;
-}
-
-nav a:hover {color:#d8c49b}
-
-.menu {
- display:none;
- background:none;
- border:0;
- color:white;
- font-size:25px;
- cursor:pointer;
-}
-
-.hero {
- min-height:660px;
- background:
- linear-gradient(90deg,rgba(15,35,23,.72),rgba(15,35,23,.12)),
- url('./haus-aussen.webp') center/cover;
- display:flex;
- align-items:center;
- padding:70px 9%;
- color:white;
-}
-
-.hero-content {max-width:650px}
-
-.eyebrow {
- text-transform:uppercase;
- letter-spacing:4px;
- font-size:12px;
- color:#b69b65;
-}
-
-.hero .eyebrow {color:#e3d1a7}
-
-h1,h2,h3 {
- font-family:'Playfair Display',serif;
- font-weight:500;
- line-height:1.2;
-}
-
-h1 {
- font-size:clamp(48px,7vw,84px);
- margin:18px 0;
-}
-
-.hero p {
- font-size:18px;
- max-width:520px;
-}
-
-.btn {
- display:inline-block;
- background:var(--gold);
- color:#fff;
- padding:13px 25px;
- border-radius:3px;
- text-decoration:none;
- border:0;
- cursor:pointer;
- font:inherit;
- margin-top:18px;
-}
-
-.btn:hover {background:#9e8350}
-
-section {padding:85px 8%}
-
-.section-head {
- text-align:center;
- max-width:720px;
- margin:0 auto 42px;
-}
-
-.section-head h2 {
- font-size:clamp(34px,4vw,48px);
- margin:10px 0;
-}
-
-.section-head p {color:var(--muted)}
-
-.intro {
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:55px;
- align-items:center;
-}
-
-.intro img {
- width:100%;
- height:440px;
- object-fit:cover;
-}
-
-.intro h2 {font-size:42px}
-
-/* AUTOMATISCHE BILDERGALERIE */
-
-.gallery-slider {
- width:100%;
- overflow:hidden;
- padding:10px 0 25px;
-}
-
-.gallery-track {
- display:flex;
- width:max-content;
- gap:16px;
- animation:waldzeit-slide 45s linear infinite;
- will-change:transform;
-}
-
-.gallery-track img {
- width:320px;
- height:240px;
- object-fit:cover;
- flex-shrink:0;
- border-radius:5px;
- cursor:pointer;
- transition:transform .3s ease;
-}
-
-.gallery-track img:hover {
- transform:scale(1.04);
-}
-
-.gallery-slider:hover .gallery-track {
- animation-play-state:paused;
-}
-
-.gallery-slider:active .gallery-track {
- animation-play-state:paused;
-}
-
-@keyframes waldzeit-slide {
- from {transform:translateX(0)}
- to {transform:translateX(calc(-50% - 8px))}
-}
-
-.wellness {
- background:var(--green);
- color:white;
-}
-
-.wellness-grid {
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:24px;
-}
-
-.wellness-grid img {
- width:100%;
- height:330px;
- object-fit:cover;
-}
-
-.wellness-grid h3 {
- font-size:27px;
- margin-bottom:5px;
-}
-
-.seasons {
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:18px;
-}
-
-.season {
- background:#fff;
- padding:24px;
- text-align:center;
- border-bottom:3px solid var(--gold);
-}
-
-.season .symbol {font-size:35px}
-.season h3 {font-size:23px}
-
-.guestbook {background:#eeeadd}
-
-.guest-grid {
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:18px;
-}
-
-.review {
- background:white;
- padding:25px;
-}
-
-.stars {
- color:#b69b65;
- letter-spacing:3px;
-}
-
-.host {
- display:grid;
- grid-template-columns:300px 1fr;
- gap:45px;
- align-items:center;
- max-width:900px;
- margin:auto;
-}
-
-.host img {
- width:100%;
- height:350px;
- object-fit:cover;
-}
-
-.booking {background:#eae7dc}
-
-.booking-box {
- max-width:800px;
- margin:auto;
- background:white;
- padding:35px;
-}
-
-.form-grid {
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:15px;
-}
-
-input,select,textarea {
- width:100%;
- padding:13px;
- border:1px solid #d5d5ca;
- background:#fff;
- font:inherit;
- color:var(--green);
- border-radius:2px;
-}
-
-label {
- display:block;
- font-size:13px;
- margin-bottom:5px;
-}
-
-.field {margin-bottom:13px}
-
-.calendar {
- border:1px solid #deded5;
- padding:18px;
- margin:20px 0;
-}
-
-.cal-head {
- display:flex;
- justify-content:space-between;
- align-items:center;
- margin-bottom:12px;
-}
-
-.cal-head button {
- border:0;
- background:var(--green);
- color:white;
- padding:7px 12px;
- cursor:pointer;
-}
-
-.cal-grid {
- display:grid;
- grid-template-columns:repeat(7,1fr);
- gap:4px;
- text-align:center;
-}
-
-.cal-grid span {
- font-size:12px;
- padding:5px 0;
- color:var(--muted);
-}
-
-.cal-grid button {
- border:0;
- background:#f3f2ed;
- padding:9px 2px;
- cursor:pointer;
- color:var(--green);
- border-radius:3px;
-}
-
-.cal-grid button:disabled {
- opacity:.25;
- cursor:default;
-}
-
-.cal-grid button.selected {
- background:var(--green);
- color:white;
-}
-
-.cal-grid button.between {background:#e4e9e2}
-
-.payment-list {
- display:flex;
- justify-content:center;
- flex-wrap:wrap;
- gap:12px;
- margin:25px 0;
-}
-
-.payment {
- background:white;
- border:1px solid #e3e1d8;
- padding:14px 20px;
- font-weight:700;
- color:#35443b;
- border-radius:4px;
-}
-
-.map {
- width:100%;
- height:350px;
- border:0;
-}
-
-.contact {
- background:var(--green);
- color:white;
- text-align:center;
-}
-
-.contact a {color:white}
-
-footer {
- background:var(--dark);
- color:white;
- text-align:center;
- padding:30px 15px;
-}
-
-footer a {
- color:white;
- margin:0 10px;
- text-decoration:none;
- font-size:13px;
-}
-
-/* VERGROESSERTE GALERIE */
-
-.lightbox {
- display:none;
- position:fixed;
- inset:0;
- background:rgba(0,0,0,.94);
- z-index:100;
- align-items:center;
- justify-content:center;
-}
-
-.lightbox.open {display:flex}
-
-.lightbox img {
- max-width:85vw;
- max-height:85vh;
- object-fit:contain;
-}
-
-.lightbox button {
- position:absolute;
- background:transparent;
- border:0;
- color:white;
- font-size:38px;
- cursor:pointer;
- padding:15px;
-}
-
-.lightbox .close {top:12px;right:20px}
-.lightbox .prev {left:10px}
-.lightbox .next {right:10px}
-
-/* WHATSAPP BUTTON */
-
-.whatsapp-float {
- position:fixed;
- right:22px;
- bottom:22px;
- width:62px;
- height:62px;
- background:#25D366;
- color:white;
- border-radius:50%;
- display:flex;
- align-items:center;
- justify-content:center;
- box-shadow:0 5px 20px rgba(0,0,0,.25);
- z-index:9999;
- text-decoration:none;
- transition:transform .25s ease,box-shadow .25s ease;
-}
-
-.whatsapp-float:hover {
- transform:scale(1.1);
- box-shadow:0 8px 25px rgba(0,0,0,.3);
-}
-
-.whatsapp-float svg {
- width:35px;
- height:35px;
-}
-
-@media(max-width:850px) {
- nav {
-  display:none;
-  position:absolute;
-  top:76px;
-  left:0;
-  right:0;
-  background:var(--green);
-  padding:20px;
-  flex-direction:column;
- }
-
- nav.show {display:flex}
- .menu {display:block}
- .intro,.wellness-grid,.host {grid-template-columns:1fr}
- .seasons {grid-template-columns:1fr 1fr}
- .guest-grid {grid-template-columns:1fr}
- .hero {min-height:560px}
-}
-
-@media(max-width:600px) {
- section {padding:60px 6%}
- .gallery-track img {
-  width:240px;
-  height:185px;
- }
- .form-grid {grid-template-columns:1fr}
- .booking-box {padding:20px}
- .whatsapp-float {
-  width:56px;
-  height:56px;
-  right:16px;
-  bottom:16px;
- }
-}
-
-@media(prefers-reduced-motion:reduce) {
- .gallery-track {animation:none}
+@media(max-width:520px){
+ section{padding:60px 6%}
+ .gallery{grid-template-columns:1fr 1fr}
+ .gallery img{height:170px}
+ .form-grid{grid-template-columns:1fr}
+ .booking-box{padding:20px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
 <a class="logo" href="#start">WALDZEIT</a>
-
-<button class="menu"
- onclick="document.querySelector('nav').classList.toggle('show')"
- aria-label="Menü öffnen">☰</button>
-
+<button class="menu" onclick="document.querySelector('nav').classList.toggle('show')" aria-label="Menü öffnen">☰</button>
 <nav>
 <a href="#haus">Das Ferienhaus</a>
 <a href="#galerie">Galerie</a>
@@ -530,7 +116,6 @@ footer a {
 </header>
 
 <main>
-
 <section class="hero" id="start">
 <div class="hero-content">
 <div class="eyebrow">Ankommen. Durchatmen. Wohlfühlen.</div>
@@ -557,29 +142,16 @@ footer a {
 <div class="section-head">
 <div class="eyebrow">Einblicke</div>
 <h2>Entdecke WALDZEIT</h2>
-<p>Ein kleiner Rundgang durch dein zukünftiges Urlaubszuhause.</p>
+<p>Ein kleiner Rundgang durch dein zukünftiges Urlaubszuhause. Tippe auf ein Bild, um es groß anzusehen.</p>
 </div>
-
-<div class="gallery-slider">
-<div class="gallery-track">
-
+<div class="gallery">
 <img src="./haus-aussen.webp" alt="Ferienhaus von außen">
 <img src="./kueche-treppe.webp" alt="Küche und Treppe">
 <img src="./schlafzimmer.webp" alt="Schlafzimmer">
 <img src="./terrasse-aussicht.webp" alt="Terrasse mit Aussicht">
 <img src="./detail-deko.webp" alt="Liebevolle Details">
-<img src="./sauna-aussen.webp" alt="Sauna">
+<img src="./sauna-aussen.webp" alt="Sauna im Außenbereich">
 <img src="./sauna-badefass-tag.webp" alt="Sauna und Badefass">
-
-<img src="./haus-aussen.webp" alt="Ferienhaus von außen">
-<img src="./kueche-treppe.webp" alt="Küche und Treppe">
-<img src="./schlafzimmer.webp" alt="Schlafzimmer">
-<img src="./terrasse-aussicht.webp" alt="Terrasse mit Aussicht">
-<img src="./detail-deko.webp" alt="Liebevolle Details">
-<img src="./sauna-aussen.webp" alt="Sauna">
-<img src="./sauna-badefass-tag.webp" alt="Sauna und Badefass">
-
-</div>
 </div>
 </section>
 
@@ -589,14 +161,12 @@ footer a {
 <h2>Dein persönlicher Wellnessmoment</h2>
 <p style="color:#e0e5df">Wärme, Ruhe und Entspannung – lass den Alltag einfach draußen.</p>
 </div>
-
 <div class="wellness-grid">
 <div>
 <img src="./sauna-aussen.webp" alt="Sauna im Garten">
 <h3>Die Sauna</h3>
 <p>Gönn dir wohltuende Wärme und entspanne Körper und Geist in deinem privaten Wellnessbereich.</p>
 </div>
-
 <div>
 <img src="./sauna-badefass-tag.webp" alt="Badefass im Garten">
 <h3>Das Badefass</h3>
@@ -611,7 +181,6 @@ footer a {
 <h2>WALDZEIT im Wandel der Natur</h2>
 <p>Jede Jahreszeit hat ihren ganz eigenen Zauber.</p>
 </div>
-
 <div class="seasons">
 <div class="season"><div class="symbol">🌷</div><h3>Frühling</h3><p>Aufblühen, durchatmen und neue Energie tanken.</p></div>
 <div class="season"><div class="symbol">☀️</div><h3>Sommer</h3><p>Lange Tage und entspannte Stunden draußen.</p></div>
@@ -626,7 +195,6 @@ footer a {
 <h2>Deine digitale Gästemappe</h2>
 <p>Die wichtigsten Informationen für einen entspannten Aufenthalt.</p>
 </div>
-
 <div class="wellness-grid">
 <div>
 <h3>Check-in & Check-out</h3>
@@ -634,7 +202,6 @@ footer a {
 <h3>Während deines Aufenthalts</h3>
 <p>Bitte gehe sorgsam mit dem Ferienhaus und der Einrichtung um. Bei Fragen oder Problemen melde dich gerne bei uns.</p>
 </div>
-
 <div>
 <h3>Sauna & Badefass</h3>
 <p>Bitte beachte die Hinweise zur sicheren Nutzung und die Informationen, die du vor Ort findest.</p>
@@ -652,25 +219,10 @@ footer a {
 <h2>Das sagen unsere Gäste</h2>
 <p>Hier ist Platz für echte Erfahrungen und Bewertungen.</p>
 </div>
-
 <div class="guest-grid">
-<div class="review">
-<div class="stars">★★★★★</div>
-<p>Hier kann künftig eine echte Gästebewertung stehen.</p>
-<strong>– Bewertung ausstehend</strong>
-</div>
-
-<div class="review">
-<div class="stars">★★★★★</div>
-<p>Teile hier die Erfahrungen deiner Gäste mit zukünftigen Besuchern.</p>
-<strong>– Bewertung ausstehend</strong>
-</div>
-
-<div class="review">
-<div class="stars">★★★★★</div>
-<p>Veröffentliche nur Bewertungen, die tatsächlich abgegeben wurden.</p>
-<strong>– Bewertung ausstehend</strong>
-</div>
+<div class="review"><div class="stars">★★★★★</div><p>Hier kann künftig eine echte Gästebewertung stehen.</p><strong>– Bewertung ausstehend</strong></div>
+<div class="review"><div class="stars">★★★★★</div><p>Teile hier die Erfahrungen deiner Gäste mit zukünftigen Besuchern.</p><strong>– Bewertung ausstehend</strong></div>
+<div class="review"><div class="stars">★★★★★</div><p>Veröffentliche nur Bewertungen, die tatsächlich abgegeben wurden.</p><strong>– Bewertung ausstehend</strong></div>
 </div>
 </section>
 
@@ -692,76 +244,30 @@ footer a {
 <h2>Aufenthalt anfragen</h2>
 <p>Wähle deinen gewünschten Zeitraum und sende uns deine Anfrage. Wir melden uns persönlich bei dir.</p>
 </div>
-
 <div class="booking-box">
 <form id="bookingForm">
-
 <div class="form-grid">
-<div class="field">
-<label for="arrival">Anreise</label>
-<input id="arrival" type="text" readonly placeholder="Im Kalender auswählen" required>
+<div class="field"><label for="arrival">Anreise</label><input id="arrival" type="text" readonly placeholder="Im Kalender auswählen" required></div>
+<div class="field"><label for="departure">Abreise</label><input id="departure" type="text" readonly placeholder="Im Kalender auswählen" required></div>
 </div>
-
-<div class="field">
-<label for="departure">Abreise</label>
-<input id="departure" type="text" readonly placeholder="Im Kalender auswählen" required>
-</div>
-</div>
-
 <div class="calendar">
 <div class="cal-head">
 <button type="button" id="prevMonth">‹</button>
 <strong id="monthLabel"></strong>
 <button type="button" id="nextMonth">›</button>
 </div>
-
 <div class="cal-grid" id="calendarGrid"></div>
-
 <p style="font-size:12px;color:#69766b">Wähle zuerst deinen Anreisetag und anschließend deinen Abreisetag. Die Verfügbarkeit wird noch persönlich bestätigt.</p>
 </div>
-
 <div class="form-grid">
-<div class="field">
-<label for="guests">Personenzahl</label>
-<select id="guests" required>
-<option value="">Bitte auswählen</option>
-<option>1 Person</option>
-<option>2 Personen</option>
-<option>3 Personen</option>
-<option>4 Personen</option>
-<option>5 Personen</option>
-<option>6 Personen</option>
-</select>
+<div class="field"><label for="guests">Personenzahl</label><select id="guests" required><option value="">Bitte auswählen</option><option>1 Person</option><option>2 Personen</option><option>3 Personen</option><option>4 Personen</option><option>5 Personen</option><option>6 Personen</option></select></div>
+<div class="field"><label for="name">Vor- und Nachname</label><input id="name" required placeholder="Dein Name"></div>
+<div class="field"><label for="email">E-Mail-Adresse</label><input id="email" type="email" required placeholder="name@beispiel.de"></div>
+<div class="field"><label for="phone">Telefonnummer</label><input id="phone" type="tel" placeholder="Optional"></div>
 </div>
-
-<div class="field">
-<label for="name">Vor- und Nachname</label>
-<input id="name" required placeholder="Dein Name">
-</div>
-
-<div class="field">
-<label for="email">E-Mail-Adresse</label>
-<input id="email" type="email" required placeholder="name@beispiel.de">
-</div>
-
-<div class="field">
-<label for="phone">Telefonnummer</label>
-<input id="phone" type="tel" placeholder="Optional">
-</div>
-</div>
-
-<div class="field">
-<label for="message">Nachricht</label>
-<textarea id="message" rows="4" placeholder="Deine Wünsche oder Fragen"></textarea>
-</div>
-
-<label style="display:flex;gap:10px;align-items:flex-start">
-<input type="checkbox" required style="width:auto;margin-top:6px">
-Ich stimme zu, dass meine Angaben zur Bearbeitung meiner Anfrage verwendet werden.
-</label>
-
+<div class="field"><label for="message">Nachricht</label><textarea id="message" rows="4" placeholder="Deine Wünsche oder Fragen"></textarea></div>
+<label style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" required style="width:auto;margin-top:6px"> Ich stimme zu, dass meine Angaben zur Bearbeitung meiner Anfrage verwendet werden.</label>
 <button class="btn" type="submit">Buchungsanfrage vorbereiten</button>
-
 <p style="font-size:12px;color:#69766b">Dies ist eine unverbindliche Anfrage. Eine Buchung kommt erst durch eine persönliche Bestätigung zustande. Das Formular öffnet dein E-Mail-Programm.</p>
 </form>
 </div>
@@ -773,7 +279,6 @@ Ich stimme zu, dass meine Angaben zur Bearbeitung meiner Anfrage verwendet werde
 <h2>Bequem bezahlen</h2>
 <p>Die folgenden Zahlungsarten dienen aktuell der Information. Eine Online-Zahlungsfunktion ist noch nicht eingerichtet. Die Zahlungsmodalitäten teilen wir dir bei der Buchungsbestätigung mit.</p>
 </div>
-
 <div class="payment-list">
 <div class="payment">PayPal</div>
 <div class="payment">VISA</div>
@@ -792,9 +297,7 @@ Ich stimme zu, dass meine Angaben zur Bearbeitung meiner Anfrage verwendet werde
 <p>Seepark 62, 36275 Kirchheim, Hessen, Deutschland</p>
 <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Seepark+62%2C+36275+Kirchheim%2C+Hessen%2C+Deutschland">Route mit Google Maps öffnen</a>
 </div>
-
-<iframe class="map" title="Karte zur WALDZEIT" loading="lazy"
-src="https://maps.google.com/maps?q=Seepark%2062%2C%20Kirchheim%2C%20Hessen%2C%20Deutschland&t=&z=14&ie=UTF8&iwloc=&output=embed"></iframe>
+<iframe class="map" title="Karte zur WALDZEIT" loading="lazy" src="https://maps.google.com/maps?q=Seepark%2062%2C%20Kirchheim%2C%20Hessen%2C%20Deutschland&t=&z=14&ie=UTF8&iwloc=&output=embed"></iframe>
 </section>
 
 <section class="contact" id="kontakt">
@@ -804,7 +307,6 @@ src="https://maps.google.com/maps?q=Seepark%2062%2C%20Kirchheim%2C%20Hessen%2C%2
 <p>E-Mail: <a href="mailto:DEINE-EMAIL@BEISPIEL.DE">DEINE-EMAIL@BEISPIEL.DE</a></p>
 <a class="btn" href="mailto:DEINE-EMAIL@BEISPIEL.DE">E-Mail schreiben</a>
 </section>
-
 </main>
 
 <footer>
@@ -816,23 +318,6 @@ src="https://maps.google.com/maps?q=Seepark%2062%2C%20Kirchheim%2C%20Hessen%2C%2
 <p style="font-size:12px;color:#c5cec6">© <span id="year"></span> WALDZEIT</p>
 </footer>
 
-<!-- WHATSAPP BUTTON -->
-
-<a
- class="whatsapp-float"
- href="https://wa.me/4915118142179?text=Hallo%2C%20ich%20interessiere%20mich%20f%C3%BCr%20einen%20Aufenthalt%20bei%20WALDZEIT."
- target="_blank"
- rel="noopener noreferrer"
- aria-label="WALDZEIT über WhatsApp kontaktieren"
- title="Schreib uns auf WhatsApp"
->
-<svg viewBox="0 0 32 32" aria-hidden="true">
-<path fill="currentColor" d="M16 .8A15.1 15.1 0 0 0 3.1 23.8L1 31l7.4-1.9A15.2 15.2 0 1 0 16 .8zm0 27.5c-2.4 0-4.7-.7-6.7-2l-.5-.3-4.4 1.1 1.2-4.3-.3-.5A12.4 12.4 0 1 1 16 28.3zm6.8-9.3c-.4-.2-2.3-1.1-2.7-1.2-.4-.1-.6-.2-.9.2-.3.4-1 1.2-1.2 1.5-.2.3-.5.3-.9.1-.4-.2-1.7-.6-3.2-2-1.2-1-2-2.3-2.2-2.7-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.7.1-.3 0-.5 0-.7-.1-.2-.9-2.1-1.2-2.9-.3-.7-.6-.6-.9-.6h-.8c-.3 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.3 3.5 1.5 3.7c.2.3 2.6 4 6.3 5.6.9.4 1.6.6 2.1.7.9.3 1.8.2 2.5.1.8-.1 2.3-.9 2.6-1.8.3-.9.3-1.6.2-1.8-.1-.2-.4-.3-.8-.5z"/>
-</svg>
-</a>
-
-<!-- BILDER-LIGHTBOX -->
-
 <div class="lightbox" id="lightbox" aria-label="Bildansicht">
 <button class="close" id="closeLightbox" aria-label="Schließen">×</button>
 <button class="prev" id="prevImage" aria-label="Vorheriges Bild">‹</button>
@@ -843,191 +328,90 @@ src="https://maps.google.com/maps?q=Seepark%2062%2C%20Kirchheim%2C%20Hessen%2C%2
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
 
-/* GALERIE UND VERGRÖSSERUNG */
-
-const galleryImages=[...document.querySelectorAll('.gallery-track img')];
+const galleryImages=[...document.querySelectorAll('.gallery img')];
 const lightbox=document.getElementById('lightbox');
 const lightboxImage=document.getElementById('lightboxImage');
-
 let currentImage=0;
-let touchStart=0;
-
 function showImage(index){
  currentImage=(index+galleryImages.length)%galleryImages.length;
  lightboxImage.src=galleryImages[currentImage].src;
  lightboxImage.alt=galleryImages[currentImage].alt;
 }
-
-galleryImages.forEach((img,i)=>{
- img.addEventListener('click',()=>{
-  showImage(i);
-  lightbox.classList.add('open');
- });
-});
-
-document.getElementById('closeLightbox').onclick=()=>{
- lightbox.classList.remove('open');
-};
-
-document.getElementById('prevImage').onclick=()=>{
- showImage(currentImage-1);
-};
-
-document.getElementById('nextImage').onclick=()=>{
- showImage(currentImage+1);
-};
-
-lightbox.addEventListener('click',e=>{
- if(e.target===lightbox)lightbox.classList.remove('open');
-});
-
+galleryImages.forEach((img,i)=>img.addEventListener('click',()=>{showImage(i);lightbox.classList.add('open')}));
+document.getElementById('closeLightbox').onclick=()=>lightbox.classList.remove('open');
+document.getElementById('prevImage').onclick=()=>showImage(currentImage-1);
+document.getElementById('nextImage').onclick=()=>showImage(currentImage+1);
+lightbox.addEventListener('click',e=>{if(e.target===lightbox)lightbox.classList.remove('open')});
 document.addEventListener('keydown',e=>{
  if(!lightbox.classList.contains('open'))return;
  if(e.key==='Escape')lightbox.classList.remove('open');
  if(e.key==='ArrowRight')showImage(currentImage+1);
  if(e.key==='ArrowLeft')showImage(currentImage-1);
 });
-
-lightbox.addEventListener('touchstart',e=>{
- touchStart=e.changedTouches[0].screenX;
-},{passive:true});
-
+let touchStart=0;
+lightbox.addEventListener('touchstart',e=>touchStart=e.changedTouches[0].screenX);
 lightbox.addEventListener('touchend',e=>{
  const delta=e.changedTouches[0].screenX-touchStart;
  if(Math.abs(delta)>50)showImage(currentImage+(delta<0?1:-1));
-},{passive:true});
-
-/* BUCHUNGSKALENDER */
+});
 
 const arrival=document.getElementById('arrival');
 const departure=document.getElementById('departure');
 const grid=document.getElementById('calendarGrid');
 const monthLabel=document.getElementById('monthLabel');
-
-let shown=new Date();
-shown.setDate(1);
-
-let startDate=null;
-let endDate=null;
-
+let shown=new Date();shown.setDate(1);
+let startDate=null,endDate=null;
 const weekdays=['Mo','Di','Mi','Do','Fr','Sa','So'];
-
-function dateString(d){
- return d.toLocaleDateString('de-DE');
-}
-
-function dateOnly(d){
- return new Date(d.getFullYear(),d.getMonth(),d.getDate());
-}
-
+function dateString(d){return d.toLocaleDateString('de-DE')}
+function dateOnly(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate())}
 function renderCalendar(){
  grid.innerHTML='';
-
- weekdays.forEach(day=>{
-  const el=document.createElement('span');
-  el.textContent=day;
-  grid.appendChild(el);
- });
-
- monthLabel.textContent=shown.toLocaleDateString('de-DE',{
-  month:'long',
-  year:'numeric'
- });
-
+ weekdays.forEach(day=>{const el=document.createElement('span');el.textContent=day;grid.appendChild(el)});
+ monthLabel.textContent=shown.toLocaleDateString('de-DE',{month:'long',year:'numeric'});
  const first=new Date(shown.getFullYear(),shown.getMonth(),1);
  const offset=(first.getDay()+6)%7;
-
- for(let i=0;i<offset;i++){
-  grid.appendChild(document.createElement('span'));
- }
-
+ for(let i=0;i<offset;i++)grid.appendChild(document.createElement('span'));
  const count=new Date(shown.getFullYear(),shown.getMonth()+1,0).getDate();
  const today=dateOnly(new Date());
-
  for(let n=1;n<=count;n++){
   const d=new Date(shown.getFullYear(),shown.getMonth(),n);
-  const b=document.createElement('button');
-
-  b.type='button';
-  b.textContent=n;
-
+  const b=document.createElement('button');b.type='button';b.textContent=n;
   if(d<today)b.disabled=true;
-
-  if(startDate&&d.getTime()===startDate.getTime()){
-   b.classList.add('selected');
-  }
-
-  if(endDate&&d.getTime()===endDate.getTime()){
-   b.classList.add('selected');
-  }
-
-  if(startDate&&endDate&&d>startDate&&d<endDate){
-   b.classList.add('between');
-  }
-
+  if(startDate&&d.getTime()===startDate.getTime())b.classList.add('selected');
+  if(endDate&&d.getTime()===endDate.getTime())b.classList.add('selected');
+  if(startDate&&endDate&&d>startDate&&d<endDate)b.classList.add('between');
   b.onclick=()=>{
-   if(!startDate||endDate||d<=startDate){
-    startDate=d;
-    endDate=null;
-   } else {
-    endDate=d;
-   }
-
+   if(!startDate||endDate||d<=startDate){startDate=d;endDate=null}
+   else{endDate=d}
    arrival.value=startDate?dateString(startDate):'';
    departure.value=endDate?dateString(endDate):'';
-
    renderCalendar();
   };
-
   grid.appendChild(b);
  }
 }
-
-document.getElementById('prevMonth').onclick=()=>{
- shown.setMonth(shown.getMonth()-1);
- renderCalendar();
-};
-
-document.getElementById('nextMonth').onclick=()=>{
- shown.setMonth(shown.getMonth()+1);
- renderCalendar();
-};
-
+document.getElementById('prevMonth').onclick=()=>{shown.setMonth(shown.getMonth()-1);renderCalendar()};
+document.getElementById('nextMonth').onclick=()=>{shown.setMonth(shown.getMonth()+1);renderCalendar()};
 renderCalendar();
-
-/* BUCHUNGSANFRAGE */
 
 document.getElementById('bookingForm').addEventListener('submit',e=>{
  e.preventDefault();
-
- if(!startDate||!endDate){
-  alert('Bitte wähle Anreise und Abreise im Kalender aus.');
-  return;
- }
-
- if(endDate<=startDate){
-  alert('Die Abreise muss nach der Anreise liegen.');
-  return;
- }
-
+ if(!startDate||!endDate){alert('Bitte wähle Anreise und Abreise im Kalender aus.');return}
+ if(endDate<=startDate){alert('Die Abreise muss nach der Anreise liegen.');return}
  const email='DEINE-EMAIL@BEISPIEL.DE';
-
  const subject=encodeURIComponent('Buchungsanfrage WALDZEIT');
-
  const body=encodeURIComponent(
-  'Neue Buchungsanfrage WALDZEIT\n\n'+
-  'Name: '+document.getElementById('name').value+'\n'+
-  'E-Mail: '+document.getElementById('email').value+'\n'+
-  'Telefon: '+document.getElementById('phone').value+'\n'+
-  'Anreise: '+arrival.value+'\n'+
-  'Abreise: '+departure.value+'\n'+
-  'Personen: '+document.getElementById('guests').value+'\n\n'+
-  'Nachricht:\n'+document.getElementById('message').value
+ 'Neue Buchungsanfrage WALDZEIT\n\n'+
+ 'Name: '+document.getElementById('name').value+'\n'+
+ 'E-Mail: '+document.getElementById('email').value+'\n'+
+ 'Telefon: '+document.getElementById('phone').value+'\n'+
+ 'Anreise: '+arrival.value+'\n'+
+ 'Abreise: '+departure.value+'\n'+
+ 'Personen: '+document.getElementById('guests').value+'\n\n'+
+ 'Nachricht:\n'+document.getElementById('message').value
  );
-
  window.location.href='mailto:'+email+'?subject='+subject+'&body='+body;
 });
 </script>
-
 </body>
 </html>
