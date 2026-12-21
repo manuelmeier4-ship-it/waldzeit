@@ -5,309 +5,326 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>WALDZEIT | Ferienhaus & Wellness</title>
+<title>WALDZEIT – Ferienhaus & Wellness</title>
+<meta name="description" content="WALDZEIT – Dein stilvolles Ferienhaus mit privater Sauna, Badefass und traumhafter Terrasse.">
 
-<meta name="description" content="WALDZEIT – Dein besonderer Rückzugsort mit privater Sauna, Badefass und traumhafter Terrasse.">
-
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root {
- --dark:#202820;
- --green:#596b58;
- --cream:#f5f2eb;
- --gold:#b59a6a;
- --white:#fffefa;
+  --dark:#202820;
+  --green:#596b58;
+  --cream:#f5f2eb;
+  --gold:#b59a6a;
+  --white:#fffefa;
 }
 
 * {
- box-sizing:border-box;
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
 }
 
 html {
- scroll-behavior:smooth;
+  scroll-behavior:smooth;
+  scroll-padding-top:80px;
 }
 
 body {
- margin:0;
- font-family:'DM Sans',sans-serif;
- color:var(--dark);
- background:var(--white);
- line-height:1.7;
+  font-family:'DM Sans',sans-serif;
+  color:var(--dark);
+  background:var(--white);
+  line-height:1.7;
+}
+
+img {
+  display:block;
+  max-width:100%;
 }
 
 nav {
- position:sticky;
- top:0;
- z-index:10;
- background:var(--white);
- padding:18px 6%;
- display:flex;
- justify-content:space-between;
- align-items:center;
- box-shadow:0 2px 15px #00000008;
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(255,254,250,.97);
+  padding:17px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:0 2px 15px #00000008;
 }
 
 .logo {
- font-family:'Playfair Display',serif;
- font-size:27px;
- letter-spacing:3px;
- font-weight:bold;
+  font-family:'Playfair Display',serif;
+  font-size:29px;
+  letter-spacing:3px;
+  font-weight:bold;
+}
+
+nav .links {
+  display:flex;
+  gap:24px;
 }
 
 nav a {
- color:var(--dark);
- text-decoration:none;
- font-size:13px;
- margin-left:18px;
+  color:var(--dark);
+  text-decoration:none;
+  font-size:14px;
 }
 
 .hero {
- min-height:650px;
- display:flex;
- align-items:flex-end;
- padding:75px 9%;
- color:white;
- background:
- linear-gradient(90deg,rgba(0,0,0,.65),rgba(0,0,0,.08)),
- url('haus-aussen.webp') center/cover;
+  min-height:690px;
+  display:flex;
+  align-items:flex-end;
+  padding:85px 9%;
+  color:white;
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,.05)),
+    url('./haus-aussen.webp') center/cover no-repeat;
 }
 
 .hero-content {
- max-width:750px;
+  max-width:760px;
 }
 
 .eyebrow {
- color:var(--gold);
- letter-spacing:3px;
- text-transform:uppercase;
- font-size:12px;
- font-weight:bold;
+  color:var(--gold);
+  letter-spacing:3px;
+  text-transform:uppercase;
+  font-size:12px;
+  font-weight:bold;
 }
 
 .hero h1 {
- font-family:'Playfair Display',serif;
- font-size:clamp(48px,8vw,85px);
- line-height:1.08;
- margin:18px 0;
+  font-family:'Playfair Display',serif;
+  font-size:clamp(48px,8vw,88px);
+  line-height:1.1;
+  margin:20px 0;
 }
 
 .hero p {
- font-size:17px;
- max-width:550px;
+  font-size:18px;
+  max-width:570px;
 }
 
 .btn {
- display:inline-block;
- padding:14px 25px;
- background:var(--dark);
- color:white;
- text-decoration:none;
- margin-top:15px;
- transition:.3s;
+  display:inline-block;
+  padding:14px 27px;
+  background:var(--dark);
+  color:white;
+  text-decoration:none;
+  margin-top:22px;
+  transition:.3s;
 }
 
 .btn:hover {
- background:var(--green);
+  background:var(--green);
 }
 
 section {
- padding:90px 9%;
+  padding:95px 9%;
 }
 
 h2 {
- font-family:'Playfair Display',serif;
- font-size:clamp(35px,5vw,55px);
- line-height:1.2;
+  font-family:'Playfair Display',serif;
+  font-size:clamp(35px,5vw,55px);
+  line-height:1.2;
+  margin:15px 0 25px;
 }
 
-.intro {
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:55px;
- align-items:center;
+.intro,
+.interior {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:65px;
+  align-items:center;
 }
 
-.intro img {
- width:100%;
- height:440px;
- object-fit:cover;
+.intro img,
+.interior img {
+  width:100%;
+  height:450px;
+  object-fit:cover;
 }
 
 .features {
- background:var(--cream);
+  background:var(--cream);
 }
 
 .feature-grid {
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:25px;
- margin-top:40px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:30px;
+  margin-top:45px;
 }
 
 .feature {
- border-top:1px solid #c8c8bc;
- padding-top:20px;
+  border-top:1px solid #c8c8bc;
+  padding-top:20px;
 }
 
 .feature h3 {
- font-family:'Playfair Display',serif;
- font-size:21px;
+  font-family:'Playfair Display',serif;
+  font-size:21px;
+  margin-bottom:10px;
 }
 
 .gallery-section {
- text-align:center;
+  text-align:center;
 }
 
 .gallery {
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:14px;
- margin-top:40px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-top:40px;
 }
 
 .gallery img {
- width:100%;
- height:240px;
- object-fit:cover;
- transition:.3s;
+  width:100%;
+  height:270px;
+  object-fit:cover;
+  transition:transform .3s;
 }
 
 .gallery img:hover {
- transform:scale(1.02);
+  transform:scale(1.025);
 }
 
 .wellness {
- background:var(--dark);
- color:white;
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:55px;
- align-items:center;
+  background:var(--dark);
+  color:white;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:65px;
+  align-items:center;
 }
 
 .wellness img {
- width:100%;
- height:430px;
- object-fit:cover;
+  width:100%;
+  height:460px;
+  object-fit:cover;
 }
 
 .wellness p {
- color:#d0d5cd;
-}
-
-.interior {
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:55px;
- align-items:center;
-}
-
-.interior img {
- width:100%;
- height:430px;
- object-fit:cover;
+  color:#d0d5cd;
+  margin-bottom:15px;
 }
 
 .list {
- padding:0;
- list-style:none;
+  list-style:none;
+  margin-top:20px;
 }
 
 .list li {
- padding:10px 0;
- border-bottom:1px solid #ddd;
+  padding:10px 0;
+  border-bottom:1px solid #ddd;
 }
 
 .list li:before {
- content:"✦ ";
- color:var(--gold);
+  content:"✦ ";
+  color:var(--gold);
 }
 
 .contact {
- background:var(--cream);
- text-align:center;
+  background:var(--cream);
+  text-align:center;
 }
 
 .contact p {
- max-width:550px;
- margin:20px auto;
+  max-width:600px;
+  margin:20px auto;
 }
 
 footer {
- background:#182019;
- color:white;
- text-align:center;
- padding:45px 20px;
+  background:#182019;
+  color:white;
+  text-align:center;
+  padding:50px 20px;
 }
 
 footer .logo {
- margin-bottom:10px;
+  margin-bottom:10px;
 }
 
 footer p {
- color:#c2c9c0;
- font-size:13px;
+  color:#c2c9c0;
+  font-size:13px;
+  margin-top:8px;
 }
 
 @media(max-width:750px) {
 
- nav {
-  padding:15px 4%;
- }
+  nav {
+    padding:15px 4%;
+    flex-wrap:wrap;
+    gap:10px;
+  }
 
- .logo {
-  font-size:21px;
- }
+  .logo {
+    font-size:23px;
+  }
 
- nav a {
-  margin-left:9px;
-  font-size:11px;
- }
+  nav .links {
+    gap:12px;
+  }
 
- .hero {
-  min-height:570px;
-  padding:55px 7%;
-  background-position:center;
- }
+  nav a {
+    font-size:12px;
+  }
 
- section {
-  padding:65px 7%;
- }
+  .hero {
+    min-height:570px;
+    padding:55px 7%;
+    background-position:center;
+  }
 
- .intro,
- .wellness,
- .interior {
-  grid-template-columns:1fr;
-  gap:30px;
- }
+  section {
+    padding:65px 7%;
+  }
 
- .feature-grid {
-  grid-template-columns:1fr 1fr;
- }
+  .intro,
+  .wellness,
+  .interior {
+    grid-template-columns:1fr;
+    gap:30px;
+  }
 
- .gallery {
-  grid-template-columns:1fr 1fr;
-  gap:9px;
- }
+  .feature-grid {
+    grid-template-columns:1fr 1fr;
+    gap:22px;
+  }
 
- .gallery img {
-  height:180px;
- }
+  .gallery {
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+  }
 
- .intro img,
- .wellness img,
- .interior img {
-  height:320px;
- }
+  .gallery img {
+    height:190px;
+  }
 
+  .intro img,
+  .wellness img,
+  .interior img {
+    height:320px;
+  }
 }
 
-@media(max-width:380px) {
- nav a {
-  font-size:10px;
-  margin-left:5px;
- }
+@media(max-width:390px) {
+  nav .links {
+    gap:8px;
+  }
+
+  nav a {
+    font-size:11px;
+  }
+
+  .gallery img {
+    height:155px;
+  }
 }
 </style>
 </head>
@@ -315,206 +332,222 @@ footer p {
 <body>
 
 <nav>
- <div class="logo">WALDZEIT</div>
+  <div class="logo">WALDZEIT</div>
 
- <div>
-  <a href="#haus">Haus</a>
-  <a href="#wellness">Wellness</a>
-  <a href="#galerie">Galerie</a>
-  <a href="#kontakt">Kontakt</a>
- </div>
+  <div class="links">
+    <a href="#haus">Haus</a>
+    <a href="#wellness">Wellness</a>
+    <a href="#galerie">Galerie</a>
+    <a href="#kontakt">Kontakt</a>
+  </div>
 </nav>
 
 <header class="hero">
- <div class="hero-content">
+  <div class="hero-content">
+    <div class="eyebrow">Ferienhaus · Sauna · Wellness</div>
 
-  <div class="eyebrow">
-   Ferienhaus · Sauna · Wellness
+    <h1>
+      Raus aus dem Alltag.<br>
+      Rein in die WALDZEIT.
+    </h1>
+
+    <p>
+      Dein besonderer Rückzugsort inmitten der Natur.
+      Genieße Ruhe, Komfort und deinen ganz privaten Wellnessmoment.
+    </p>
+
+    <a href="#haus" class="btn">Ferienhaus entdecken</a>
   </div>
-
-  <h1>
-   Raus aus dem Alltag.<br>
-   Rein in die WALDZEIT.
-  </h1>
-
-  <p>
-   Dein besonderer Rückzugsort inmitten der Natur.
-   Genieße Ruhe, Komfort und deinen ganz privaten Wellnessmoment.
-  </p>
-
-  <a href="#haus" class="btn">
-   Ferienhaus entdecken
-  </a>
-
- </div>
 </header>
 
 <section class="intro" id="haus">
 
- <div>
-  <div class="eyebrow">Willkommen bei WALDZEIT</div>
+  <div>
+    <div class="eyebrow">Willkommen bei WALDZEIT</div>
 
-  <h2>Dein Ort zum Durchatmen.</h2>
+    <h2>Dein Ort zum Durchatmen.</h2>
 
-  <p>
-   Modernes Design, natürliche Materialien und eine
-   entspannte Atmosphäre. Hier kannst du den Alltag
-   hinter dir lassen und neue Energie tanken.
-  </p>
+    <p>
+      Modernes Design, natürliche Materialien und eine
+      entspannte Atmosphäre. Hier kannst du den Alltag
+      hinter dir lassen und neue Energie tanken.
+    </p>
 
-  <p>
-   Ob gemütliche Stunden im Wohnbereich, ein Kaffee
-   auf der Terrasse oder ein entspannter Wellnessabend –
-   WALDZEIT macht besondere Momente möglich.
-  </p>
+    <p>
+      Ob gemütliche Stunden im Wohnbereich, ein Kaffee
+      auf der Terrasse oder ein entspannter Wellnessabend –
+      WALDZEIT macht besondere Momente möglich.
+    </p>
 
-  <a href="#kontakt" class="btn">Jetzt entdecken</a>
- </div>
+    <a href="#kontakt" class="btn">Jetzt entdecken</a>
+  </div>
 
- <img src="terrasse-aussicht.webp" alt="Überdachte Terrasse mit Aussicht">
+  <img src="./terrasse-aussicht.webp"
+       alt="Terrasse mit Aussicht"
+       loading="eager">
 
 </section>
 
 <section class="features">
 
- <div class="eyebrow">Deine Auszeit</div>
+  <div class="eyebrow">Deine Auszeit</div>
 
- <h2>Alles für dein Wohlbefinden.</h2>
+  <h2>Alles für dein Wohlbefinden.</h2>
 
- <div class="feature-grid">
+  <div class="feature-grid">
 
-  <div class="feature">
-   <h3>Private Sauna</h3>
-   <p>Wohltuende Wärme und Entspannung.</p>
+    <div class="feature">
+      <h3>Private Sauna</h3>
+      <p>Wohltuende Wärme und Entspannung.</p>
+    </div>
+
+    <div class="feature">
+      <h3>Badefass</h3>
+      <p>Ein besonderes Badeerlebnis unter freiem Himmel.</p>
+    </div>
+
+    <div class="feature">
+      <h3>Modernes Wohnen</h3>
+      <p>Gemütlichkeit und stilvolles Ambiente.</p>
+    </div>
+
+    <div class="feature">
+      <h3>Natur</h3>
+      <p>Grüne Ausblicke und Ruhe genießen.</p>
+    </div>
+
   </div>
-
-  <div class="feature">
-   <h3>Badefass</h3>
-   <p>Ein besonderes Badeerlebnis unter freiem Himmel.</p>
-  </div>
-
-  <div class="feature">
-   <h3>Modernes Wohnen</h3>
-   <p>Gemütlichkeit und stilvolles Ambiente.</p>
-  </div>
-
-  <div class="feature">
-   <h3>Natur</h3>
-   <p>Grüne Ausblicke und Ruhe genießen.</p>
-  </div>
-
- </div>
 </section>
 
 <section class="gallery-section" id="galerie">
 
- <div class="eyebrow">Einblicke</div>
+  <div class="eyebrow">Einblicke</div>
 
- <h2>Entdecke WALDZEIT.</h2>
+  <h2>Entdecke WALDZEIT.</h2>
 
- <p>Ein kleiner Rundgang durch dein Ferienhaus.</p>
+  <p>Ein kleiner Rundgang durch dein Ferienhaus.</p>
 
- <div class="gallery">
+  <div class="gallery">
 
-  <img src="haus-aussen.webp" alt="Ferienhaus von außen">
+    <img src="./haus-aussen.webp"
+         alt="Ferienhaus von außen"
+         loading="lazy">
 
-  <img src="sauna-badefass-tag.webp" alt="Badefass und Sauna">
+    <img src="./terrasse-aussicht.webp"
+         alt="Überdachte Terrasse mit Aussicht"
+         loading="lazy">
 
-  <img src="sauna-aussen.webp" alt="Sauna von außen">
+    <img src="./sauna-aussen.webp"
+         alt="Sauna von außen"
+         loading="lazy">
 
-  <img src="kueche-treppe.webp" alt="Küche und Treppe">
+    <img src="./sauna-badefass-tag.webp"
+         alt="Badefass und Sauna am Tag"
+         loading="lazy">
 
-  <img src="schlafzimmer.webp" alt="Schlafzimmer">
+    <img src="./kueche-treppe.webp"
+         alt="Küche und Treppe"
+         loading="lazy">
 
-  <img src="detail-deko.webp" alt="Liebevolle Einrichtung">
+    <img src="./schlafzimmer.webp"
+         alt="Schlafzimmer"
+         loading="lazy">
 
-  <img src="wellness-detail.webp" alt="Wellnessbereich">
+    <img src="./detail-deko.webp"
+         alt="Liebevolle Dekoration"
+         loading="lazy">
 
-  <img src="terrasse-aussicht.webp" alt="Terrasse mit Aussicht">
+    <img src="./wellness-detail.webp"
+         alt="Wellnessbereich"
+         loading="lazy">
 
- </div>
+  </div>
 
 </section>
 
 <section class="wellness" id="wellness">
 
- <img src="sauna-aussen.webp" alt="Private Außensauna">
+  <img src="./sauna-badefass-tag.webp"
+       alt="Badefass und private Sauna"
+       loading="lazy">
 
- <div>
+  <div>
 
-  <div class="eyebrow">Dein privater Spa</div>
+    <div class="eyebrow">Dein privater Spa</div>
 
-  <h2>Wellness. Ganz privat.</h2>
+    <h2>Wellness. Ganz privat.</h2>
 
-  <p>
-   Erlebe die wohltuende Wärme der Sauna und entspanne
-   anschließend im Badefass.
-  </p>
+    <p>
+      Erlebe die wohltuende Wärme der Sauna und entspanne
+      anschließend im Badefass.
+    </p>
 
-  <p>
-   Genieße deine persönliche Auszeit – wann immer
-   du möchtest. Hier gehört die Zeit ganz dir.
-  </p>
+    <p>
+      Genieße deine persönliche Auszeit – wann immer
+      du möchtest. Hier gehört die Zeit ganz dir.
+    </p>
 
-  <a href="#kontakt" class="btn">Jetzt anfragen</a>
+    <a href="#kontakt" class="btn">Jetzt anfragen</a>
 
- </div>
+  </div>
 
 </section>
 
 <section class="interior">
 
- <img src="kueche-treppe.webp" alt="Modernes Wohnambiente">
+  <img src="./kueche-treppe.webp"
+       alt="Modernes Wohnambiente"
+       loading="lazy">
 
- <div>
+  <div>
 
-  <div class="eyebrow">Mit Liebe eingerichtet</div>
+    <div class="eyebrow">Mit Liebe eingerichtet</div>
 
-  <h2>Ankommen und wohlfühlen.</h2>
+    <h2>Ankommen und wohlfühlen.</h2>
 
-  <p>
-   Helle Räume, warme Holztöne und ausgewählte Details
-   machen WALDZEIT zu deinem gemütlichen Zuhause auf Zeit.
-  </p>
+    <p>
+      Helle Räume, warme Holztöne und ausgewählte Details
+      machen WALDZEIT zu deinem gemütlichen Zuhause auf Zeit.
+    </p>
 
-  <ul class="list">
-   <li>Offener Wohn- und Essbereich</li>
-   <li>Moderne Küche</li>
-   <li>Gemütlicher Schlafbereich</li>
-   <li>Überdachte Terrasse</li>
-   <li>Private Sauna und Badefass</li>
-  </ul>
+    <ul class="list">
+      <li>Offener Wohn- und Essbereich</li>
+      <li>Moderne Küche</li>
+      <li>Gemütlicher Schlafbereich</li>
+      <li>Überdachte Terrasse</li>
+      <li>Private Sauna und Badefass</li>
+    </ul>
 
- </div>
+  </div>
 
 </section>
 
 <section class="contact" id="kontakt">
 
- <div class="eyebrow">Wir freuen uns auf dich</div>
+  <div class="eyebrow">Wir freuen uns auf dich</div>
 
- <h2>Deine WALDZEIT beginnt hier.</h2>
+  <h2>Deine WALDZEIT beginnt hier.</h2>
 
- <p>
-  Du möchtest deinen Aufenthalt planen oder hast
-  Fragen zu unserem Ferienhaus?
-  Wir freuen uns auf deine Nachricht.
- </p>
+  <p>
+    Du möchtest deinen Aufenthalt planen oder hast
+    Fragen zu unserem Ferienhaus?
+    Wir freuen uns auf deine Nachricht.
+  </p>
 
- <a class="btn"
- href="mailto:DEINE-EMAIL@BEISPIEL.DE?subject=Anfrage%20WALDZEIT">
-  Jetzt unverbindlich anfragen
- </a>
+  <a class="btn"
+     href="mailto:DEINE-EMAIL@BEISPIEL.DE?subject=Anfrage%20WALDZEIT">
+     Jetzt unverbindlich anfragen
+  </a>
 
 </section>
 
 <footer>
 
- <div class="logo">WALDZEIT</div>
+  <div class="logo">WALDZEIT</div>
 
- <p>Raus aus dem Alltag. Rein in die WALDZEIT.</p>
+  <p>Raus aus dem Alltag. Rein in die WALDZEIT.</p>
 
- <p>© 2026 WALDZEIT · Ferienhaus & Wellness</p>
+  <p>© 2026 WALDZEIT · Ferienhaus & Wellness</p>
 
 </footer>
 
