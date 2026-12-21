@@ -41,6 +41,10 @@ body {
   line-height: 1.7;
 }
 
+body.lightbox-open {
+  overflow: hidden;
+}
+
 h1, h2, h3 {
   font-family: 'Playfair Display', serif;
   font-weight: 500;
@@ -255,6 +259,8 @@ nav a:hover {
   font-size: 12px;
 }
 
+/* GALERIE */
+
 .gallery {
   display: grid;
   grid-template-columns: 1.2fr 1fr 1fr;
@@ -265,11 +271,20 @@ nav a:hover {
 .gallery img {
   height: 100%;
   border-radius: 2px;
+  cursor: zoom-in;
+  transition: opacity .3s ease, transform .3s ease;
+}
+
+.gallery img:hover {
+  opacity: .88;
+  transform: scale(1.015);
 }
 
 .gallery img:first-child {
   grid-row: span 2;
 }
+
+/* WELLNESS */
 
 .wellness-grid {
   display: grid;
@@ -298,6 +313,8 @@ nav a:hover {
   color: var(--muted);
 }
 
+/* GASTGEBER */
+
 .host-grid {
   display: grid;
   grid-template-columns: 300px 1fr;
@@ -314,6 +331,8 @@ nav a:hover {
   color: var(--muted);
   margin: 15px 0;
 }
+
+/* ZITAT */
 
 .quote {
   background: var(--forest);
@@ -629,6 +648,8 @@ textarea {
   margin: 10px 0;
 }
 
+/* FOOTER */
+
 footer {
   background: #1d2d24;
   color: white;
@@ -649,6 +670,83 @@ footer p, footer a {
 
 footer a {
   margin-left: 15px;
+}
+
+/* VERGRÖSSERTE GALERIE / LIGHTBOX */
+
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(15, 22, 18, .96);
+  align-items: center;
+  justify-content: center;
+  padding: 55px 65px;
+}
+
+.lightbox.active {
+  display: flex;
+}
+
+.lightbox-image {
+  max-width: 90%;
+  max-height: 85vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 3px;
+  cursor: default;
+  box-shadow: 0 10px 50px rgba(0,0,0,.4);
+}
+
+.lightbox-close,
+.lightbox-prev,
+.lightbox-next {
+  position: absolute;
+  border: none;
+  background: rgba(255,255,255,.12);
+  color: white;
+  cursor: pointer;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  font-size: 27px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .2s;
+}
+
+.lightbox-close {
+  top: 20px;
+  right: 25px;
+}
+
+.lightbox-prev {
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lightbox-next {
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lightbox-counter {
+  position: absolute;
+  bottom: 20px;
+  color: white;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.lightbox-close:hover,
+.lightbox-prev:hover,
+.lightbox-next:hover {
+  background: rgba(255,255,255,.25);
 }
 
 @media(max-width: 800px) {
@@ -740,6 +838,23 @@ footer a {
   .booking-info {
     padding: 20px;
   }
+
+  .lightbox {
+    padding: 50px 45px;
+  }
+
+  .lightbox-image {
+    max-width: 100%;
+    max-height: 78vh;
+  }
+
+  .lightbox-prev {
+    left: 5px;
+  }
+
+  .lightbox-next {
+    right: 5px;
+  }
 }
 </style>
 </head>
@@ -754,6 +869,7 @@ footer a {
 
     <nav id="navigation">
       <a href="#haus">Das Haus</a>
+      <a href="#galerie">Galerie</a>
       <a href="#wellness">Wellness</a>
       <a href="#jahreszeiten">Jahreszeiten</a>
       <a href="#gaestemappe">Gästemappe</a>
@@ -823,7 +939,7 @@ footer a {
     <h2 class="section-heading">Ein Ort zum Wohlfühlen.</h2>
     <p class="section-intro">
       Entdecke die kleinen Details und besonderen Lieblingsplätze
-      unseres Ferienhauses.
+      unseres Ferienhauses. Tippe auf ein Bild, um es zu vergrößern.
     </p>
 
     <div class="gallery">
@@ -882,7 +998,7 @@ footer a {
 
     <div class="seasons-grid">
       <article class="season-card">
-        <img src="./terrasse-aussicht.webp" alt="Sommerliche Aussicht">
+        <img src="./terrasse-aussicht.webp" alt="Frühlingshafte Aussicht">
         <div class="season-label">
           <h3>Frühling</h3>
           <p>Neues entdecken und aufatmen</p>
@@ -1202,7 +1318,22 @@ footer a {
   </div>
 </footer>
 
+<!-- VERGRÖSSERTE BILDERGALERIE -->
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vergrößerte Bildergalerie">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Galerie schließen">×</button>
+  <button class="lightbox-prev" id="lightboxPrev" aria-label="Vorheriges Bild">‹</button>
+
+  <img class="lightbox-image" id="lightboxImage" src="" alt="">
+
+  <button class="lightbox-next" id="lightboxNext" aria-label="Nächstes Bild">›</button>
+  <div class="lightbox-counter" id="lightboxCounter"></div>
+</div>
+
 <script>
+
+/* MOBILES MENÜ */
+
 function toggleMenu() {
   document.getElementById('navigation').classList.toggle('open');
 }
@@ -1273,11 +1404,13 @@ function renderCalendar() {
     button.textContent = day;
 
     const isPast = date < today;
+
     const isSelected =
       (selectedArrival && dateKey(date) === dateKey(selectedArrival)) ||
       (selectedDeparture && dateKey(date) === dateKey(selectedDeparture));
 
     if (isSelected) button.classList.add('selected');
+
     button.disabled = isPast;
 
     button.addEventListener('click', () => selectDate(date));
@@ -1335,6 +1468,7 @@ document.getElementById('arrival').addEventListener('change', event => {
   selectedDeparture = null;
 
   document.getElementById('departure').value = '';
+
   updateDateSummary();
   renderCalendar();
 });
@@ -1381,6 +1515,7 @@ document.getElementById('bookingForm').addEventListener('submit', event => {
   }
 
   const extras = [];
+
   document.querySelectorAll('.extras input:checked').forEach(item => {
     extras.push(item.value);
   });
@@ -1388,6 +1523,7 @@ document.getElementById('bookingForm').addEventListener('submit', event => {
   const recipient = 'DEINE-EMAIL@BEISPIEL.DE';
 
   const subject = encodeURIComponent('Buchungsanfrage WALDZEIT');
+
   const body = encodeURIComponent(
     'Hallo WALDZEIT-Team,\n\n' +
     'ich möchte gerne einen Aufenthalt anfragen.\n\n' +
@@ -1404,6 +1540,125 @@ document.getElementById('bookingForm').addEventListener('submit', event => {
   window.location.href =
     'mailto:' + recipient + '?subject=' + subject + '&body=' + body;
 });
+
+/* INTERAKTIVE BILDERGALERIE */
+
+const galleryImages = Array.from(
+  document.querySelectorAll('.gallery img')
+);
+
+const lightbox = document.getElementById('lightbox');
+const lightboxImage = document.getElementById('lightboxImage');
+const lightboxCounter = document.getElementById('lightboxCounter');
+
+let currentImageIndex = 0;
+
+function showGalleryImage(index) {
+  currentImageIndex =
+    (index + galleryImages.length) % galleryImages.length;
+
+  const image = galleryImages[currentImageIndex];
+
+  lightboxImage.src = image.src;
+  lightboxImage.alt = image.alt;
+
+  lightboxCounter.textContent =
+    (currentImageIndex + 1) + ' / ' + galleryImages.length;
+}
+
+function openLightbox(index) {
+  showGalleryImage(index);
+
+  lightbox.classList.add('active');
+  document.body.classList.add('lightbox-open');
+
+  document.getElementById('lightboxClose').focus();
+}
+
+function closeLightbox() {
+  lightbox.classList.remove('active');
+  document.body.classList.remove('lightbox-open');
+
+  lightboxImage.src = '';
+}
+
+galleryImages.forEach((image, index) => {
+  image.addEventListener('click', () => {
+    openLightbox(index);
+  });
+
+  image.setAttribute('tabindex', '0');
+  image.setAttribute('role', 'button');
+  image.setAttribute('aria-label', image.alt + ' vergrößern');
+
+  image.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      openLightbox(index);
+    }
+  });
+});
+
+document.getElementById('lightboxClose')
+  .addEventListener('click', closeLightbox);
+
+document.getElementById('lightboxPrev')
+  .addEventListener('click', () => {
+    showGalleryImage(currentImageIndex - 1);
+  });
+
+document.getElementById('lightboxNext')
+  .addEventListener('click', () => {
+    showGalleryImage(currentImageIndex + 1);
+  });
+
+lightbox.addEventListener('click', event => {
+  if (event.target === lightbox) {
+    closeLightbox();
+  }
+});
+
+/* TASTATURSTEUERUNG */
+
+document.addEventListener('keydown', event => {
+  if (!lightbox.classList.contains('active')) return;
+
+  if (event.key === 'Escape') {
+    closeLightbox();
+  }
+
+  if (event.key === 'ArrowRight') {
+    showGalleryImage(currentImageIndex + 1);
+  }
+
+  if (event.key === 'ArrowLeft') {
+    showGalleryImage(currentImageIndex - 1);
+  }
+});
+
+/* WISCHGESTEN AUF DEM HANDY */
+
+let touchStartX = 0;
+let touchEndX = 0;
+
+lightbox.addEventListener('touchstart', event => {
+  touchStartX = event.changedTouches[0].screenX;
+}, { passive: true });
+
+lightbox.addEventListener('touchend', event => {
+  touchEndX = event.changedTouches[0].screenX;
+
+  const difference = touchEndX - touchStartX;
+
+  if (Math.abs(difference) < 50) return;
+
+  if (difference < 0) {
+    showGalleryImage(currentImageIndex + 1);
+  } else {
+    showGalleryImage(currentImageIndex - 1);
+  }
+}, { passive: true });
+
 </script>
 
 </body>
