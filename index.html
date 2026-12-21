@@ -158,11 +158,11 @@ header {
 nav {
   display: flex;
   align-items: center;
-  gap: 21px;
+  gap: 18px;
 }
 
 nav a {
-  font-size: 11px;
+  font-size: 10px;
   letter-spacing: 1px;
   text-transform: uppercase;
   color: rgba(255,255,255,.9);
@@ -419,7 +419,7 @@ nav a:hover {
   border-radius: 3px;
 }
 
-.guest-item .guest-icon {
+.guest-icon {
   font-size: 26px;
   margin-bottom: 12px;
 }
@@ -629,6 +629,70 @@ textarea {
   flex: 1;
 }
 
+/* ZAHLUNGSBEREICH */
+
+.payment-section {
+  background: var(--cream);
+}
+
+.payment-intro {
+  max-width: 650px;
+  color: var(--muted);
+  margin-bottom: 35px;
+}
+
+.payment-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.payment-card {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 25px;
+  text-align: center;
+  border-radius: 3px;
+  transition: transform .25s, box-shadow .25s;
+}
+
+.payment-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0,0,0,.06);
+}
+
+.payment-icon {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.payment-card h3 {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.payment-card p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.payment-brands {
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--forest);
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+.payment-note {
+  margin-top: 25px;
+  background: white;
+  border-left: 3px solid var(--gold);
+  padding: 18px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
 /* ANFAHRT */
 
 .map {
@@ -672,7 +736,7 @@ footer a {
   margin-left: 15px;
 }
 
-/* VERGRÖSSERTE GALERIE / LIGHTBOX */
+/* VERGRÖSSERTE BILDERGALERIE */
 
 .lightbox {
   display: none;
@@ -749,6 +813,8 @@ footer a {
   background: rgba(255,255,255,.25);
 }
 
+/* MOBILE */
+
 @media(max-width: 800px) {
   nav {
     display: none;
@@ -804,6 +870,10 @@ footer a {
     height: 320px;
     max-width: 350px;
   }
+
+  .payment-grid {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
 @media(max-width: 480px) {
@@ -837,6 +907,10 @@ footer a {
   .booking-form,
   .booking-info {
     padding: 20px;
+  }
+
+  .payment-grid {
+    grid-template-columns: 1fr;
   }
 
   .lightbox {
@@ -874,12 +948,15 @@ footer a {
       <a href="#jahreszeiten">Jahreszeiten</a>
       <a href="#gaestemappe">Gästemappe</a>
       <a href="#buchung">Buchung</a>
+      <a href="#zahlung">Zahlung</a>
       <a href="#kontakt">Kontakt</a>
     </nav>
   </div>
 </header>
 
 <main>
+
+<!-- STARTSEITE -->
 
 <section class="hero" id="start">
   <div class="container hero-content">
@@ -896,6 +973,8 @@ footer a {
     </div>
   </div>
 </section>
+
+<!-- DAS HAUS -->
 
 <section class="section" id="haus">
   <div class="container intro-grid">
@@ -933,6 +1012,8 @@ footer a {
   </div>
 </section>
 
+<!-- GALERIE -->
+
 <section class="section section-light" id="galerie">
   <div class="container">
     <div class="eyebrow">Einblicke</div>
@@ -951,6 +1032,8 @@ footer a {
     </div>
   </div>
 </section>
+
+<!-- WELLNESS -->
 
 <section class="section" id="wellness">
   <div class="container">
@@ -986,6 +1069,8 @@ footer a {
     </div>
   </div>
 </section>
+
+<!-- JAHRESZEITEN -->
 
 <section class="section section-light" id="jahreszeiten">
   <div class="container">
@@ -1032,6 +1117,8 @@ footer a {
   </div>
 </section>
 
+<!-- ZITAT -->
+
 <section class="quote">
   <blockquote>
     „Manchmal ist der schönste Luxus,
@@ -1039,6 +1126,8 @@ footer a {
   </blockquote>
   <span>WALDZEIT · Zeit für dich</span>
 </section>
+
+<!-- GÄSTEMAPPE -->
 
 <section class="section section-light" id="gaestemappe">
   <div class="container">
@@ -1090,6 +1179,8 @@ footer a {
   </div>
 </section>
 
+<!-- GÄSTEBEWERTUNGEN -->
+
 <section class="section" id="bewertungen">
   <div class="container">
     <div class="eyebrow">Schön, wenn es euch gefällt</div>
@@ -1126,6 +1217,8 @@ footer a {
   </div>
 </section>
 
+<!-- BUCHUNG -->
+
 <section class="section section-light" id="buchung">
   <div class="container">
     <div class="eyebrow">Deine kleine Auszeit beginnt hier</div>
@@ -1154,17 +1247,21 @@ footer a {
         <h3>Deine Buchungsanfrage</h3>
 
         <label>Wunschtermin auswählen</label>
+
         <div class="calendar">
           <div class="calendar-head">
             <button type="button" onclick="changeMonth(-1)" aria-label="Vorheriger Monat">←</button>
             <strong id="monthLabel"></strong>
             <button type="button" onclick="changeMonth(1)" aria-label="Nächster Monat">→</button>
           </div>
+
           <div class="calendar-grid" id="calendarGrid"></div>
+
           <div class="calendar-note">
             Wähle zuerst deinen Anreisetag und anschließend deinen Abreisetag.
             Der Kalender zeigt keine bestätigte Verfügbarkeit.
           </div>
+
           <div class="date-summary" id="dateSummary">
             Bitte wähle deine An- und Abreise.
           </div>
@@ -1193,19 +1290,23 @@ footer a {
         </select>
 
         <label>Optionale Extras – Interesse auswählen</label>
+
         <div class="extras">
           <div class="extra-option">
             <input type="checkbox" id="extraSauna" value="Sauna">
             <label for="extraSauna">🧖 Sauna</label>
           </div>
+
           <div class="extra-option">
             <input type="checkbox" id="extraBadefass" value="Badefass">
             <label for="extraBadefass">🛁 Badefass</label>
           </div>
+
           <div class="extra-option">
             <input type="checkbox" id="extraPaket" value="Besonderes Arrangement">
             <label for="extraPaket">🎁 Arrangement</label>
           </div>
+
           <div class="extra-option">
             <input type="checkbox" id="extraInfo" value="Informationen zu Extras">
             <label for="extraInfo">✨ Mehr Infos</label>
@@ -1234,9 +1335,96 @@ footer a {
   </div>
 </section>
 
+<!-- ZAHLUNGSMETHODEN -->
+
+<section class="section payment-section" id="zahlung">
+  <div class="container">
+
+    <div class="eyebrow">Einfach und bequem</div>
+    <h2 class="section-heading">Sicher bezahlen.</h2>
+
+    <p class="payment-intro">
+      Für deinen Aufenthalt bei WALDZEIT möchten wir dir
+      eine unkomplizierte und angenehme Zahlungsabwicklung bieten.
+      Nach Bestätigung deiner Buchung erhältst du alle Informationen
+      zur Bezahlung.
+    </p>
+
+    <div class="payment-grid">
+
+      <article class="payment-card">
+        <div class="payment-icon">💙</div>
+        <h3>PayPal</h3>
+        <p>
+          Bequem und schnell mit deinem PayPal-Konto bezahlen.
+        </p>
+      </article>
+
+      <article class="payment-card">
+        <div class="payment-icon">💳</div>
+        <h3>Kreditkarte</h3>
+        <p>
+          Bezahlung mit gängigen Kreditkarten.
+        </p>
+        <div class="payment-brands">VISA · Mastercard</div>
+      </article>
+
+      <article class="payment-card">
+        <div class="payment-icon">🏦</div>
+        <h3>Online-Überweisung</h3>
+        <p>
+          Überweisung direkt über dein Online-Banking,
+          sofern von deiner Bank und dem Zahlungsanbieter unterstützt.
+        </p>
+      </article>
+
+      <article class="payment-card">
+        <div class="payment-icon">🏛️</div>
+        <h3>Banküberweisung</h3>
+        <p>
+          Klassische Überweisung auf unser Bankkonto
+          nach Erhalt der Buchungsbestätigung.
+        </p>
+      </article>
+
+      <article class="payment-card">
+        <div class="payment-icon">📱</div>
+        <h3>Apple Pay</h3>
+        <p>
+          Einfach und komfortabel mit deinem Apple-Gerät bezahlen,
+          sofern der Zahlungsanbieter dies unterstützt.
+        </p>
+      </article>
+
+      <article class="payment-card">
+        <div class="payment-icon">📲</div>
+        <h3>Google Pay</h3>
+        <p>
+          Bequem mit deinem Smartphone bezahlen,
+          sofern der Zahlungsanbieter dies unterstützt.
+        </p>
+      </article>
+
+    </div>
+
+    <div class="payment-note">
+      <strong>So funktioniert die Zahlung:</strong><br>
+      Zunächst sendest du uns deine Buchungsanfrage.
+      Wir prüfen deinen Wunschtermin und bestätigen die Buchung persönlich.
+      Anschließend erhältst du die Zahlungsinformationen und – falls eingerichtet –
+      einen sicheren Zahlungslink für die angebotene Zahlungsart.
+      Die tatsächlichen Zahlungsoptionen werden bei der Buchungsbestätigung mitgeteilt.
+    </div>
+
+  </div>
+</section>
+
+<!-- GASTGEBER -->
+
 <section class="section" id="gastgeber">
   <div class="container host-grid">
     <img src="./vermieter-bearbeitet.jpg" alt="Dein Gastgeber bei WALDZEIT">
+
     <div>
       <div class="eyebrow">Mit Herz für unsere Gäste</div>
       <h2 class="section-heading">Schön, dass du da bist.</h2>
@@ -1252,10 +1440,13 @@ footer a {
   </div>
 </section>
 
+<!-- ANFAHRT -->
+
 <section class="section section-light" id="anfahrt">
   <div class="container">
     <div class="eyebrow">So findest du zu uns</div>
     <h2 class="section-heading">Dein Weg zur WALDZEIT.</h2>
+
     <p class="section-intro">
       Unser Ferienhaus befindet sich am Seepark 62 in Kirchheim,
       Hessen. Wir freuen uns auf deine Ankunft.
@@ -1277,32 +1468,47 @@ footer a {
   </div>
 </section>
 
+<!-- KONTAKT -->
+
 <section class="section" id="kontakt">
   <div class="container contact-grid">
+
     <div>
       <div class="eyebrow">Wir sind für dich da</div>
       <h2 class="section-heading">Kontakt.</h2>
+
       <p>
         Du hast Fragen zu deinem Aufenthalt oder möchtest
         einen Termin anfragen? Schreib uns gerne.
       </p>
+
       <p><strong>E-Mail:</strong> DEINE-EMAIL@BEISPIEL.DE</p>
-      <p><strong>Adresse:</strong><br>Seepark 62<br>36275 Kirchheim, Hessen</p>
+
+      <p>
+        <strong>Adresse:</strong><br>
+        Seepark 62<br>
+        36275 Kirchheim, Hessen
+      </p>
     </div>
 
     <div>
       <div class="eyebrow">WALDZEIT</div>
       <h2 class="section-heading">Wir freuen uns auf dich.</h2>
+
       <p>
         Genieße deine persönliche Auszeit und entdecke,
         wie schön es sein kann, einfach einmal innezuhalten.
       </p>
+
       <a class="btn" href="#buchung">Jetzt Aufenthalt anfragen</a>
     </div>
+
   </div>
 </section>
 
 </main>
+
+<!-- FOOTER -->
 
 <footer>
   <div class="container footer-content">
@@ -1310,6 +1516,7 @@ footer a {
       <div class="logo">WALDZEIT</div>
       <p>Ein Ort zum Ankommen. Ein Ort zum Durchatmen.</p>
     </div>
+
     <div>
       <a href="impressum.html">Impressum</a>
       <a href="datenschutz.html">Datenschutz</a>
@@ -1320,13 +1527,21 @@ footer a {
 
 <!-- VERGRÖSSERTE BILDERGALERIE -->
 
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vergrößerte Bildergalerie">
-  <button class="lightbox-close" id="lightboxClose" aria-label="Galerie schließen">×</button>
-  <button class="lightbox-prev" id="lightboxPrev" aria-label="Vorheriges Bild">‹</button>
+<div class="lightbox" id="lightbox"
+     role="dialog" aria-modal="true"
+     aria-label="Vergrößerte Bildergalerie">
+
+  <button class="lightbox-close" id="lightboxClose"
+          aria-label="Galerie schließen">×</button>
+
+  <button class="lightbox-prev" id="lightboxPrev"
+          aria-label="Vorheriges Bild">‹</button>
 
   <img class="lightbox-image" id="lightboxImage" src="" alt="">
 
-  <button class="lightbox-next" id="lightboxNext" aria-label="Nächstes Bild">›</button>
+  <button class="lightbox-next" id="lightboxNext"
+          aria-label="Nächstes Bild">›</button>
+
   <div class="lightbox-counter" id="lightboxCounter"></div>
 </div>
 
