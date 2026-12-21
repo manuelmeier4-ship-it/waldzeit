@@ -3,10 +3,10 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#263b30">
-<meta name="description" content="WALDZEIT – Dein Rückzugsort in der Natur.">
-<title>WALDZEIT – Dein Rückzugsort in der Natur</title>
+<title>WALDZEIT | Dein Rückzugsort in der Natur</title>
+<meta name="description" content="WALDZEIT – Dein liebevoll gestaltetes Ferienhaus für eine besondere Auszeit mit Sauna und Badefass.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,11 +14,13 @@
 
 <style>
 :root {
-  --green:#263b30;
+  --forest:#263b30;
+  --forest2:#405746;
   --cream:#f7f5ef;
-  --sand:#e8e1d4;
+  --sand:#e9e2d5;
   --gold:#b69a68;
   --text:#30362f;
+  --white:#fff;
 }
 
 * {
@@ -29,13 +31,13 @@
 
 html {
   scroll-behavior:smooth;
-  scroll-padding-top:85px;
+  scroll-padding-top:80px;
 }
 
 body {
   font-family:"DM Sans",sans-serif;
-  background:var(--cream);
   color:var(--text);
+  background:var(--cream);
   line-height:1.7;
 }
 
@@ -46,8 +48,8 @@ h1,h2,h3 {
 }
 
 a {
-  color:inherit;
   text-decoration:none;
+  color:inherit;
 }
 
 img {
@@ -64,8 +66,8 @@ img {
   z-index:10;
   padding:24px 7%;
   display:flex;
-  justify-content:space-between;
   align-items:center;
+  justify-content:space-between;
   color:white;
 }
 
@@ -77,14 +79,14 @@ img {
 
 nav {
   display:flex;
-  gap:22px;
-  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
 }
 
 nav a {
-  font-size:12px;
-  letter-spacing:1px;
+  font-size:11px;
   text-transform:uppercase;
+  letter-spacing:1px;
 }
 
 nav a:hover {
@@ -92,18 +94,18 @@ nav a:hover {
 }
 
 .hero {
-  min-height:720px;
+  min-height:750px;
   height:92vh;
   max-height:950px;
-  background:
-    linear-gradient(rgba(15,28,20,.43),rgba(15,28,20,.58)),
-    url("./haus-aussen.webp") center/cover no-repeat;
   display:flex;
   align-items:center;
   justify-content:center;
   text-align:center;
   color:white;
   padding:120px 20px 50px;
+  background:
+    linear-gradient(rgba(15,28,20,.43),rgba(15,28,20,.6)),
+    url("./haus-aussen.webp") center/cover no-repeat;
 }
 
 .hero-content {
@@ -114,37 +116,42 @@ nav a:hover {
   text-transform:uppercase;
   letter-spacing:4px;
   font-size:12px;
-  margin-bottom:20px;
+  color:var(--gold);
+  margin-bottom:18px;
+}
+
+.hero .eyebrow {
+  color:#e9d8b5;
 }
 
 .hero h1 {
-  font-size:clamp(55px,9vw,105px);
-  letter-spacing:3px;
-  margin-bottom:22px;
+  font-size:clamp(55px,10vw,110px);
+  letter-spacing:5px;
+  margin-bottom:20px;
 }
 
 .hero p {
-  font-size:clamp(16px,2vw,20px);
+  font-size:19px;
   margin-bottom:35px;
 }
 
 .button {
   display:inline-block;
-  padding:14px 28px;
   background:var(--gold);
   color:white;
+  border:1px solid var(--gold);
+  padding:14px 28px;
   text-transform:uppercase;
   letter-spacing:1.5px;
   font-size:12px;
-  border:1px solid var(--gold);
-  transition:.25s;
-  cursor:pointer;
   font-family:inherit;
+  cursor:pointer;
+  transition:.25s;
 }
 
 .button:hover {
   background:transparent;
-  color:var(--green);
+  color:var(--forest);
 }
 
 .hero .button:hover {
@@ -152,87 +159,76 @@ nav a:hover {
 }
 
 .button-dark {
-  background:var(--green);
-  border-color:var(--green);
+  background:var(--forest);
+  border-color:var(--forest);
 }
 
 .button-dark:hover {
-  color:var(--green);
-  background:transparent;
+  color:var(--forest);
 }
 
 section {
-  padding:100px 8%;
+  padding:95px 8%;
 }
 
 .section-heading {
   text-align:center;
   max-width:750px;
-  margin:0 auto 55px;
-}
-
-.section-heading .eyebrow {
-  color:var(--gold);
-  margin-bottom:12px;
+  margin:0 auto 50px;
 }
 
 .section-heading h2 {
-  font-size:clamp(36px,5vw,54px);
+  font-size:clamp(36px,5vw,55px);
   margin-bottom:20px;
 }
 
 .section-heading p {
-  color:#686e66;
+  color:#6b7068;
 }
 
 .intro {
   display:grid;
   grid-template-columns:1fr 1fr;
-  gap:70px;
+  gap:65px;
   align-items:center;
 }
 
 .intro img {
-  height:560px;
+  height:550px;
 }
 
-.intro-copy .eyebrow {
-  color:var(--gold);
-}
-
-.intro-copy h2 {
+.intro h2 {
   font-size:clamp(36px,5vw,52px);
   margin-bottom:25px;
 }
 
-.intro-copy p {
-  margin-bottom:18px;
+.intro p {
   color:#62685f;
+  margin-bottom:18px;
 }
 
-.details {
-  background:var(--green);
+.highlights {
+  background:var(--forest);
   color:white;
   padding:55px 8%;
 }
 
-.detail-grid {
+.highlight-grid {
   display:grid;
   grid-template-columns:repeat(4,1fr);
   gap:25px;
   text-align:center;
 }
 
-.detail-item strong {
+.highlight strong {
   display:block;
   font-family:"Playfair Display",serif;
-  font-size:30px;
-  font-weight:400;
+  font-size:28px;
   color:#d5bd8d;
 }
 
-.detail-item span {
-  font-size:13px;
+.highlight span {
+  font-size:12px;
   letter-spacing:1px;
 }
 
@@ -243,8 +239,8 @@ section {
 }
 
 .gallery img {
-  height:290px;
-  transition:transform .35s;
+  height:280px;
+  transition:transform .3s;
 }
 
 .gallery img:hover {
@@ -266,27 +262,27 @@ section {
   height:480px;
 }
 
-.wellness-copy h2 {
+.wellness h2 {
   font-size:45px;
   margin-bottom:25px;
 }
 
-.wellness-copy p {
+.wellness p {
+  color:#62685f;
   margin-bottom:18px;
-  color:#5f665e;
 }
 
-.wellness-list {
+.wellness ul {
   list-style:none;
   margin:25px 0;
 }
 
-.wellness-list li {
+.wellness li {
   padding:9px 0;
   border-bottom:1px solid rgba(38,59,48,.15);
 }
 
-.wellness-list li::before {
+.wellness li:before {
   content:"✦";
   color:var(--gold);
   margin-right:12px;
@@ -295,40 +291,35 @@ section {
 .host {
   display:grid;
   grid-template-columns:.9fr 1.1fr;
-  gap:75px;
+  gap:65px;
   align-items:center;
 }
 
-.host-photo {
-  height:550px;
-  object-position:center;
+.host img {
+  height:540px;
 }
 
-.host-copy .eyebrow {
-  color:var(--gold);
-}
-
-.host-copy h2 {
+.host h2 {
   font-size:48px;
   margin-bottom:25px;
 }
 
-.host-copy p {
+.host p {
   color:#62685f;
   margin-bottom:18px;
 }
 
 .signature {
   font-family:"Playfair Display",serif;
-  font-size:26px;
   font-style:italic;
+  font-size:27px;
   margin-top:25px;
-  color:var(--green);
+  color:var(--forest);
 }
 
 .quote {
   background:
-    linear-gradient(rgba(25,42,30,.68),rgba(25,42,30,.68)),
+    linear-gradient(rgba(25,42,30,.7),rgba(25,42,30,.7)),
     url("./terrasse-aussicht.webp") center/cover;
   color:white;
   text-align:center;
@@ -336,31 +327,33 @@ section {
 }
 
 .quote h2 {
-  font-size:clamp(34px,5vw,55px);
+  font-size:clamp(35px,5vw,55px);
   max-width:850px;
   margin:auto;
 }
+
+/* BUCHUNGSBEREICH */
 
 .booking {
   background:#eeeae1;
 }
 
 .booking-form {
-  max-width:760px;
+  max-width:850px;
   margin:auto;
+  padding:35px;
   background:white;
-  padding:45px;
   box-shadow:0 10px 40px rgba(0,0,0,.05);
 }
 
 .form-grid {
   display:grid;
   grid-template-columns:1fr 1fr;
-  gap:20px;
+  gap:18px;
 }
 
 .field {
-  margin-bottom:20px;
+  margin-bottom:18px;
 }
 
 .field.full {
@@ -370,17 +363,17 @@ section {
 label {
   display:block;
   font-size:12px;
-  letter-spacing:1px;
   text-transform:uppercase;
+  letter-spacing:1px;
   margin-bottom:8px;
 }
 
 input,textarea,select {
   width:100%;
-  padding:14px;
+  padding:13px;
+  font:inherit;
   border:1px solid #d8d8d0;
   background:#fafaf8;
-  font:inherit;
   color:var(--text);
   border-radius:0;
 }
@@ -390,6 +383,102 @@ textarea {
   resize:vertical;
 }
 
+/* INTERAKTIVER MONATSKALENDER */
+
+.calendar-box {
+  border:1px solid #ddd8cc;
+  padding:20px;
+  margin:10px 0 30px;
+  background:#faf9f5;
+}
+
+.calendar-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:20px;
+}
+
+.calendar-heading h3 {
+  font-size:23px;
+  text-align:center;
+}
+
+.calendar-nav {
+  border:1px solid #d5d0c4;
+  background:white;
+  color:var(--forest);
+  padding:8px 13px;
+  cursor:pointer;
+  font-size:18px;
+}
+
+.calendar-weekdays,
+.calendar-days {
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:5px;
+  text-align:center;
+}
+
+.calendar-weekdays {
+  margin-bottom:8px;
+  font-size:11px;
+  font-weight:600;
+  color:#777;
+}
+
+.calendar-day {
+  min-height:42px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  border:1px solid transparent;
+  background:white;
+  font:inherit;
+  cursor:pointer;
+  color:var(--text);
+  border-radius:3px;
+}
+
+.calendar-day:disabled {
+  color:#c6c6c0;
+  background:#eeede9;
+  cursor:not-allowed;
+}
+
+.calendar-day.selected {
+  background:var(--forest);
+  color:white;
+}
+
+.calendar-day.between {
+  background:#e1e9df;
+  border-color:#c5d3c3;
+}
+
+.calendar-day.today {
+  border-color:var(--gold);
+}
+
+.calendar-day.empty {
+  visibility:hidden;
+}
+
+.calendar-help {
+  font-size:12px;
+  color:#777;
+  margin-top:15px;
+}
+
+.selection {
+  margin-top:15px;
+  padding:13px;
+  background:#e9eee7;
+  color:var(--forest);
+  font-size:13px;
+}
+
 .form-note {
   font-size:12px;
   color:#777;
@@ -397,7 +486,7 @@ textarea {
 }
 
 .contact {
-  background:var(--green);
+  background:var(--forest);
   color:white;
   text-align:center;
 }
@@ -409,7 +498,6 @@ textarea {
 
 .contact p {
   margin-bottom:12px;
-  color:#e0e5df;
 }
 
 .contact a.email {
@@ -433,15 +521,14 @@ footer a {
 
 @media(max-width:800px) {
   .topbar {
-    padding:20px;
+    padding:18px;
     flex-direction:column;
     gap:15px;
   }
 
   nav {
     justify-content:center;
-    flex-wrap:wrap;
-    gap:12px 18px;
+    gap:10px 15px;
   }
 
   nav a {
@@ -456,16 +543,20 @@ footer a {
     padding:70px 7%;
   }
 
-  .intro,.wellness-grid,.host {
+  .intro,
+  .wellness-grid,
+  .host {
     grid-template-columns:1fr;
     gap:35px;
   }
 
-  .intro img,.wellness-grid img,.host-photo {
+  .intro img,
+  .wellness-grid img,
+  .host img {
     height:380px;
   }
 
-  .detail-grid {
+  .highlight-grid {
     grid-template-columns:1fr 1fr;
     gap:30px;
   }
@@ -479,11 +570,19 @@ footer a {
   }
 
   .booking-form {
-    padding:25px 18px;
+    padding:20px;
   }
 }
 
 @media(max-width:480px) {
+  .gallery {
+    grid-template-columns:1fr;
+  }
+
+  .gallery img {
+    height:260px;
+  }
+
   .form-grid {
     grid-template-columns:1fr;
   }
@@ -492,12 +591,13 @@ footer a {
     grid-column:auto;
   }
 
-  .gallery {
-    grid-template-columns:1fr;
+  .calendar-box {
+    padding:12px 8px;
   }
 
-  .gallery img {
-    height:260px;
+  .calendar-day {
+    min-height:38px;
+    font-size:13px;
   }
 
   footer {
@@ -521,7 +621,7 @@ footer a {
     <a href="#galerie">Galerie</a>
     <a href="#wellness">Wellness</a>
     <a href="#gastgeber">Gastgeber</a>
-    <a href="#buchung">Anfrage</a>
+    <a href="#buchung">Buchung</a>
   </nav>
 </header>
 
@@ -538,8 +638,8 @@ footer a {
 
 <section id="haus">
   <div class="intro">
-    <img src="./haus-aussen.webp" alt="Außenansicht des Ferienhauses WALDZEIT">
-    <div class="intro-copy">
+    <img src="./haus-aussen.webp" alt="Außenansicht des Ferienhauses">
+    <div>
       <div class="eyebrow">Willkommen bei WALDZEIT</div>
       <h2>Ein Ort zum Ankommen und Bleiben</h2>
       <p>Manchmal braucht es nur einen besonderen Ort, um den Alltag hinter sich zu lassen. WALDZEIT ist ein liebevoll gestalteter Rückzugsort für alle, die Ruhe, Natur und gemeinsame Zeit genießen möchten.</p>
@@ -549,24 +649,12 @@ footer a {
   </div>
 </section>
 
-<div class="details">
-  <div class="detail-grid">
-    <div class="detail-item">
-      <strong>Ruhe</strong>
-      <span>ZEIT FÜR DICH</span>
-    </div>
-    <div class="detail-item">
-      <strong>Natur</strong>
-      <span>MITTEN IM GRÜNEN</span>
-    </div>
-    <div class="detail-item">
-      <strong>Sauna</strong>
-      <span>WÄRME GENIESSEN</span>
-    </div>
-    <div class="detail-item">
-      <strong>Wohlfühlen</strong>
-      <span>ANKOMMEN</span>
-    </div>
+<div class="highlights">
+  <div class="highlight-grid">
+    <div class="highlight"><strong>Ruhe</strong><span>ZEIT FÜR DICH</span></div>
+    <div class="highlight"><strong>Natur</strong><span>MITTEN IM GRÜNEN</span></div>
+    <div class="highlight"><strong>Sauna</strong><span>WÄRME GENIESSEN</span></div>
+    <div class="highlight"><strong>Wohlfühlen</strong><span>ANKOMMEN</span></div>
   </div>
 </div>
 
@@ -580,8 +668,8 @@ footer a {
   <div class="gallery">
     <img src="./terrasse-aussicht.webp" alt="Terrasse mit Aussicht" loading="lazy">
     <img src="./kueche-treppe.webp" alt="Küche und Treppe" loading="lazy">
-    <img src="./schlafzimmer.webp" alt="Gemütliches Schlafzimmer" loading="lazy">
-    <img src="./sauna-aussen.webp" alt="Außenansicht der Sauna" loading="lazy">
+    <img src="./schlafzimmer.webp" alt="Schlafzimmer" loading="lazy">
+    <img src="./sauna-aussen.webp" alt="Sauna außen" loading="lazy">
     <img src="./sauna-badefass-tag.webp" alt="Sauna und Badefass" loading="lazy">
     <img src="./detail-deko.webp" alt="Liebevolle Einrichtungsdetails" loading="lazy">
     <img src="./haus-aussen.webp" alt="Ferienhaus WALDZEIT" loading="lazy">
@@ -590,12 +678,12 @@ footer a {
 
 <section class="wellness" id="wellness">
   <div class="wellness-grid">
-    <img src="./sauna-badefass-tag.webp" alt="Sauna und Badefass im Wellnessbereich" loading="lazy">
-    <div class="wellness-copy">
+    <img src="./sauna-badefass-tag.webp" alt="Sauna und Badefass" loading="lazy">
+    <div>
       <div class="eyebrow">Zeit zum Entspannen</div>
       <h2>Deine persönliche Wellness-Auszeit</h2>
       <p>Wärme spüren, tief durchatmen und den Moment genießen. Im Wellnessbereich kannst du den Alltag ganz bewusst hinter dir lassen.</p>
-      <ul class="wellness-list">
+      <ul>
         <li>Entspannen in der Sauna</li>
         <li>Wohlfühlmomente im Badefass</li>
         <li>Ruhe und Erholung in besonderer Atmosphäre</li>
@@ -608,8 +696,8 @@ footer a {
 
 <section id="gastgeber">
   <div class="host">
-    <img class="host-photo" src="./vermieter-bearbeitet.jpg" alt="Dein Gastgeber bei WALDZEIT" loading="lazy">
-    <div class="host-copy">
+    <img src="./vermieter-bearbeitet.jpg" alt="Dein Gastgeber bei WALDZEIT" loading="lazy">
+    <div>
       <div class="eyebrow">Persönlich für dich da</div>
       <h2>Deine Gastgeber</h2>
       <p>Herzlich willkommen bei WALDZEIT!</p>
@@ -628,31 +716,48 @@ footer a {
 <section class="booking" id="buchung">
   <div class="section-heading">
     <div class="eyebrow">Deine Auszeit beginnt hier</div>
-    <h2>Unverbindliche Buchungsanfrage</h2>
-    <p>Verrate uns deinen Wunschtermin. Wir melden uns persönlich bei dir.</p>
+    <h2>Deine Buchungsanfrage</h2>
+    <p>Wähle deine Wunschdaten im Kalender aus und sende uns deine Anfrage.</p>
   </div>
 
   <form class="booking-form" id="bookingForm">
+
+    <h3>1. Deinen Reisezeitraum auswählen</h3>
+
+    <div class="calendar-box">
+      <div class="calendar-heading">
+        <button type="button" class="calendar-nav" id="prevMonth" aria-label="Vorheriger Monat">‹</button>
+        <h3 id="calendarMonth"></h3>
+        <button type="button" class="calendar-nav" id="nextMonth" aria-label="Nächster Monat">›</button>
+      </div>
+
+      <div class="calendar-weekdays">
+        <span>Mo</span><span>Di</span><span>Mi</span>
+        <span>Do</span><span>Fr</span><span>Sa</span><span>So</span>
+      </div>
+
+      <div class="calendar-days" id="calendarDays"></div>
+
+      <p class="calendar-help">
+        Wähle zuerst deinen Anreisetag und danach deinen Abreisetag.
+        Vergangene Tage können nicht ausgewählt werden.
+      </p>
+
+      <div class="selection" id="dateSelection">
+        Bitte wähle deine Anreise und Abreise.
+      </div>
+    </div>
+
     <div class="form-grid">
 
       <div class="field">
-        <label for="name">Vor- und Nachname</label>
-        <input id="name" name="name" type="text" autocomplete="name" required>
-      </div>
-
-      <div class="field">
-        <label for="email">E-Mail-Adresse</label>
-        <input id="email" name="email" type="email" autocomplete="email" required>
-      </div>
-
-      <div class="field">
         <label for="arrival">Anreise</label>
-        <input id="arrival" name="arrival" type="date" required>
+        <input type="date" id="arrival" name="arrival" required readonly>
       </div>
 
       <div class="field">
         <label for="departure">Abreise</label>
-        <input id="departure" name="departure" type="date" required>
+        <input type="date" id="departure" name="departure" required readonly>
       </div>
 
       <div class="field">
@@ -669,20 +774,35 @@ footer a {
       </div>
 
       <div class="field">
+        <label for="name">Vor- und Nachname</label>
+        <input id="name" name="name" type="text" autocomplete="name" required>
+      </div>
+
+      <div class="field">
+        <label for="email">E-Mail-Adresse</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+      </div>
+
+      <div class="field">
         <label for="phone">Telefon (optional)</label>
         <input id="phone" name="phone" type="tel" autocomplete="tel">
       </div>
 
       <div class="field full">
         <label for="message">Deine Nachricht</label>
-        <textarea id="message" name="message" placeholder="Gibt es etwas, das wir wissen sollten?"></textarea>
+        <textarea id="message" name="message" placeholder="Hast du Fragen oder Wünsche?"></textarea>
       </div>
 
     </div>
 
-    <button type="submit" class="button button-dark">Anfrage per E-Mail senden</button>
+    <button type="submit" class="button button-dark">
+      Buchungsanfrage senden
+    </button>
 
-    <p class="form-note">Deine Anfrage ist unverbindlich. Eine Buchung kommt erst nach persönlicher Bestätigung zustande.</p>
+    <p class="form-note">
+      Deine Anfrage ist unverbindlich. Eine Buchung kommt erst nach persönlicher Bestätigung zustande.
+    </p>
+
   </form>
 </section>
 
@@ -710,32 +830,184 @@ footer a {
 document.getElementById("year").textContent =
   new Date().getFullYear();
 
-const arrival = document.getElementById("arrival");
-const departure = document.getElementById("departure");
+const arrivalInput = document.getElementById("arrival");
+const departureInput = document.getElementById("departure");
+const calendarDays = document.getElementById("calendarDays");
+const calendarMonth = document.getElementById("calendarMonth");
+const selection = document.getElementById("dateSelection");
 
 const today = new Date();
-const localToday = [
+today.setHours(0,0,0,0);
+
+let displayedMonth = new Date(
   today.getFullYear(),
-  String(today.getMonth() + 1).padStart(2, "0"),
-  String(today.getDate()).padStart(2, "0")
-].join("-");
+  today.getMonth(),
+  1
+);
 
-arrival.min = localToday;
-departure.min = localToday;
+let arrivalDate = null;
+let departureDate = null;
 
-arrival.addEventListener("change", function () {
-  departure.min = arrival.value;
+const months = [
+  "Januar","Februar","März","April","Mai","Juni",
+  "Juli","August","September","Oktober","November","Dezember"
+];
 
-  if (departure.value && departure.value <= arrival.value) {
-    departure.value = "";
+function formatDate(date) {
+  if (!date) return "";
+  return [
+    date.getFullYear(),
+    String(date.getMonth()+1).padStart(2,"0"),
+    String(date.getDate()).padStart(2,"0")
+  ].join("-");
+}
+
+function displayDate(date) {
+  return date.toLocaleDateString("de-DE", {
+    day:"2-digit",
+    month:"2-digit",
+    year:"numeric"
+  });
+}
+
+function updateSelection() {
+  arrivalInput.value = formatDate(arrivalDate);
+  departureInput.value = formatDate(departureDate);
+
+  if (arrivalDate && departureDate) {
+    selection.textContent =
+      "Dein Aufenthalt: " +
+      displayDate(arrivalDate) +
+      " bis " +
+      displayDate(departureDate);
+  } else if (arrivalDate) {
+    selection.textContent =
+      "Anreise: " + displayDate(arrivalDate) +
+      " – bitte jetzt die Abreise auswählen.";
+  } else {
+    selection.textContent =
+      "Bitte wähle deine Anreise und Abreise.";
   }
+
+  renderCalendar();
+}
+
+function renderCalendar() {
+  calendarMonth.textContent =
+    months[displayedMonth.getMonth()] +
+    " " + displayedMonth.getFullYear();
+
+  calendarDays.innerHTML = "";
+
+  const year = displayedMonth.getFullYear();
+  const month = displayedMonth.getMonth();
+
+  const firstDay = new Date(year,month,1);
+  const lastDay = new Date(year,month+1,0);
+
+  let offset = (firstDay.getDay()+6)%7;
+
+  for (let i=0;i<offset;i++) {
+    const empty = document.createElement("span");
+    empty.className = "calendar-day empty";
+    calendarDays.appendChild(empty);
+  }
+
+  for (let day=1;day<=lastDay.getDate();day++) {
+    const date = new Date(year,month,day);
+    date.setHours(0,0,0,0);
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "calendar-day";
+    button.textContent = day;
+
+    const value = formatDate(date);
+
+    if (date < today) {
+      button.disabled = true;
+    }
+
+    if (date.getTime() === today.getTime()) {
+      button.classList.add("today");
+    }
+
+    if (
+      arrivalDate &&
+      value === formatDate(arrivalDate)
+    ) {
+      button.classList.add("selected");
+    }
+
+    if (
+      departureDate &&
+      value === formatDate(departureDate)
+    ) {
+      button.classList.add("selected");
+    }
+
+    if (
+      arrivalDate &&
+      departureDate &&
+      date > arrivalDate &&
+      date < departureDate
+    ) {
+      button.classList.add("between");
+    }
+
+    button.addEventListener("click", function() {
+      if (!arrivalDate || departureDate) {
+        arrivalDate = date;
+        departureDate = null;
+      } else if (date > arrivalDate) {
+        departureDate = date;
+      } else {
+        arrivalDate = date;
+        departureDate = null;
+      }
+
+      updateSelection();
+    });
+
+    calendarDays.appendChild(button);
+  }
+}
+
+document.getElementById("prevMonth").addEventListener("click",function() {
+  const previous = new Date(
+    displayedMonth.getFullYear(),
+    displayedMonth.getMonth()-1,
+    1
+  );
+
+  if (
+    previous.getFullYear() < today.getFullYear() ||
+    (
+      previous.getFullYear() === today.getFullYear() &&
+      previous.getMonth() < today.getMonth()
+    )
+  ) return;
+
+  displayedMonth = previous;
+  renderCalendar();
 });
 
-document.getElementById("bookingForm").addEventListener("submit", function(event) {
+document.getElementById("nextMonth").addEventListener("click",function() {
+  displayedMonth = new Date(
+    displayedMonth.getFullYear(),
+    displayedMonth.getMonth()+1,
+    1
+  );
+  renderCalendar();
+});
+
+renderCalendar();
+
+document.getElementById("bookingForm").addEventListener("submit",function(event) {
   event.preventDefault();
 
-  if (departure.value <= arrival.value) {
-    alert("Bitte wähle ein Abreisedatum nach dem Anreisedatum.");
+  if (!arrivalDate || !departureDate) {
+    alert("Bitte wähle zuerst Anreise und Abreise im Kalender.");
     return;
   }
 
@@ -755,8 +1027,9 @@ document.getElementById("bookingForm").addEventListener("submit", function(event
   );
 
   window.location.href =
-    "mailto:DEINE-EMAIL@BEISPIEL.DE?subject=" +
-    subject + "&body=" + body;
+    "mailto:DEINE-EMAIL@BEISPIEL.DE" +
+    "?subject=" + subject +
+    "&body=" + body;
 });
 </script>
 
