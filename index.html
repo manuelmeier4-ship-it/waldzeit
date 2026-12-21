@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>WALDZEIT – Ferienhaus & Wellness</title>
-<meta name="description" content="Dein besonderer Rückzugsort mit privater Sauna, Badefass und traumhafter Terrasse.">
+<meta name="description" content="WALDZEIT – Dein besonderer Rückzugsort mit privater Sauna, Badefass und traumhafter Terrasse.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,7 +29,7 @@
 
 html {
   scroll-behavior:smooth;
-  scroll-padding-top:85px;
+  scroll-padding-top:90px;
 }
 
 body {
@@ -65,7 +65,7 @@ nav {
 
 nav .links {
   display:flex;
-  gap:24px;
+  gap:22px;
 }
 
 nav a {
@@ -174,6 +174,42 @@ h2 {
   margin-bottom:10px;
 }
 
+/* VERMIETER */
+
+.host {
+  background:var(--cream);
+}
+
+.host-grid {
+  display:grid;
+  grid-template-columns:.85fr 1.15fr;
+  gap:65px;
+  align-items:center;
+  max-width:1100px;
+  margin:auto;
+}
+
+.host-photo {
+  width:100%;
+  height:560px;
+  object-fit:cover;
+  object-position:center 25%;
+  box-shadow:15px 15px 0 var(--green);
+}
+
+.host-text p {
+  margin-bottom:18px;
+}
+
+.host-signature {
+  font-family:'Playfair Display',serif;
+  font-size:23px;
+  color:var(--green);
+  margin-top:25px;
+}
+
+/* GALERIE */
+
 .gallery-section {
   text-align:center;
 }
@@ -195,6 +231,8 @@ h2 {
 .gallery img:hover {
   transform:scale(1.025);
 }
+
+/* WELLNESS */
 
 .wellness {
   background:var(--dark);
@@ -231,7 +269,7 @@ h2 {
   color:var(--gold);
 }
 
-/* BUCHUNGSKALENDER */
+/* BUCHUNG */
 
 .booking {
   background:var(--cream);
@@ -338,10 +376,12 @@ footer p {
   margin-top:8px;
 }
 
+/* IPHONE */
+
 @media(max-width:750px) {
 
   nav {
-    padding:15px 4%;
+    padding:14px 4%;
     flex-wrap:wrap;
     gap:10px;
   }
@@ -351,7 +391,9 @@ footer p {
   }
 
   nav .links {
-    gap:12px;
+    width:100%;
+    justify-content:space-between;
+    gap:8px;
   }
 
   nav a {
@@ -370,9 +412,16 @@ footer p {
 
   .intro,
   .wellness,
-  .interior {
+  .interior,
+  .host-grid {
     grid-template-columns:1fr;
-    gap:30px;
+    gap:35px;
+  }
+
+  .host-photo {
+    height:450px;
+    max-width:100%;
+    object-position:center 25%;
   }
 
   .feature-grid {
@@ -405,10 +454,6 @@ footer p {
 }
 
 @media(max-width:390px) {
-  nav .links {
-    gap:8px;
-  }
-
   nav a {
     font-size:11px;
   }
@@ -422,20 +467,28 @@ footer p {
 
 <body>
 
+<!-- NAVIGATION -->
+
 <nav>
   <div class="logo">WALDZEIT</div>
 
   <div class="links">
     <a href="#haus">Haus</a>
+    <a href="#ueber-mich">Über mich</a>
     <a href="#wellness">Wellness</a>
     <a href="#galerie">Galerie</a>
     <a href="#buchung">Buchung</a>
   </div>
 </nav>
 
+<!-- STARTSEITE -->
+
 <header class="hero">
   <div class="hero-content">
-    <div class="eyebrow">Ferienhaus · Sauna · Wellness</div>
+
+    <div class="eyebrow">
+      Ferienhaus · Sauna · Wellness
+    </div>
 
     <h1>
       Raus aus dem Alltag.<br>
@@ -447,14 +500,22 @@ footer p {
       Genieße Ruhe, Komfort und deinen ganz privaten Wellnessmoment.
     </p>
 
-    <a href="#buchung" class="btn">Auszeit anfragen</a>
+    <a href="#buchung" class="btn">
+      Auszeit anfragen
+    </a>
+
   </div>
 </header>
+
+<!-- HAUS -->
 
 <section class="intro" id="haus">
 
   <div>
-    <div class="eyebrow">Willkommen bei WALDZEIT</div>
+
+    <div class="eyebrow">
+      Willkommen bei WALDZEIT
+    </div>
 
     <h2>Dein Ort zum Durchatmen.</h2>
 
@@ -470,13 +531,18 @@ footer p {
       WALDZEIT macht besondere Momente möglich.
     </p>
 
-    <a href="#buchung" class="btn">Jetzt entdecken</a>
+    <a href="#buchung" class="btn">
+      Jetzt entdecken
+    </a>
+
   </div>
 
   <img src="./terrasse-aussicht.webp"
        alt="Terrasse mit Aussicht">
 
 </section>
+
+<!-- AUSSTATTUNG -->
 
 <section class="features">
 
@@ -507,7 +573,75 @@ footer p {
     </div>
 
   </div>
+
 </section>
+
+<!-- ÜBER DEN VERMIETER -->
+
+<section class="host" id="ueber-mich">
+
+  <div class="host-grid">
+
+    <div>
+      <img
+        src="./vermieter.jpg"
+        alt="Dein Gastgeber bei WALDZEIT"
+        class="host-photo"
+        loading="lazy">
+    </div>
+
+    <div class="host-text">
+
+      <div class="eyebrow">
+        Persönlich für dich da
+      </div>
+
+      <h2>Schön, dass du da bist!</h2>
+
+      <p>
+        Ich bin dein Gastgeber bei WALDZEIT.
+      </p>
+
+      <p>
+        Für mich ist WALDZEIT mehr als nur ein Ferienhaus.
+        Es ist ein Ort, an dem man zur Ruhe kommen,
+        neue Kraft tanken und die schönen Momente
+        des Lebens genießen kann.
+      </p>
+
+      <p>
+        Mit viel Liebe zum Detail habe ich diesen
+        besonderen Rückzugsort gestaltet. Mir liegt
+        besonders am Herzen, dass sich meine Gäste
+        vom ersten Moment an willkommen fühlen und
+        ihren Aufenthalt in vollen Zügen genießen können.
+      </p>
+
+      <p>
+        Ob entspannte Stunden in der privaten Sauna,
+        ein gemütlicher Abend im Badefass oder einfach
+        die Ruhe auf der Terrasse – ich möchte dir
+        einen Aufenthalt ermöglichen, an den du
+        gerne zurückdenkst.
+      </p>
+
+      <p>
+        Ich freue mich darauf, dich als Gast bei
+        WALDZEIT begrüßen zu dürfen!
+      </p>
+
+      <div class="host-signature">
+        Herzliche Grüße<br>
+        Dein WALDZEIT-Gastgeber
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- GALERIE -->
 
 <section class="gallery-section" id="galerie">
 
@@ -515,29 +649,49 @@ footer p {
 
   <h2>Entdecke WALDZEIT.</h2>
 
-  <p>Ein kleiner Rundgang durch dein Ferienhaus.</p>
+  <p>
+    Ein kleiner Rundgang durch dein Ferienhaus.
+  </p>
 
   <div class="gallery">
 
-    <img src="./haus-aussen.webp" alt="Ferienhaus von außen" loading="lazy">
+    <img src="./haus-aussen.webp"
+         alt="Ferienhaus von außen"
+         loading="lazy">
 
-    <img src="./terrasse-aussicht.webp" alt="Terrasse mit Aussicht" loading="lazy">
+    <img src="./terrasse-aussicht.webp"
+         alt="Terrasse mit Aussicht"
+         loading="lazy">
 
-    <img src="./sauna-aussen.webp" alt="Sauna von außen" loading="lazy">
+    <img src="./sauna-aussen.webp"
+         alt="Sauna von außen"
+         loading="lazy">
 
-    <img src="./sauna-badefass-tag.webp" alt="Badefass und Sauna" loading="lazy">
+    <img src="./sauna-badefass-tag.webp"
+         alt="Badefass und Sauna"
+         loading="lazy">
 
-    <img src="./kueche-treppe.webp" alt="Küche und Treppe" loading="lazy">
+    <img src="./kueche-treppe.webp"
+         alt="Küche und Treppe"
+         loading="lazy">
 
-    <img src="./schlafzimmer.webp" alt="Schlafzimmer" loading="lazy">
+    <img src="./schlafzimmer.webp"
+         alt="Schlafzimmer"
+         loading="lazy">
 
-    <img src="./detail-deko.webp" alt="Liebevolle Dekoration" loading="lazy">
+    <img src="./detail-deko.webp"
+         alt="Liebevolle Dekoration"
+         loading="lazy">
 
-    <img src="./wellness-detail.webp" alt="Wellnessbereich" loading="lazy">
+    <img src="./wellness-detail.webp"
+         alt="Wellnessbereich"
+         loading="lazy">
 
   </div>
 
 </section>
+
+<!-- WELLNESS -->
 
 <section class="wellness" id="wellness">
 
@@ -552,8 +706,8 @@ footer p {
     <h2>Wellness. Ganz privat.</h2>
 
     <p>
-      Erlebe die wohltuende Wärme der Sauna und entspanne
-      anschließend im Badefass.
+      Erlebe die wohltuende Wärme der Sauna und
+      entspanne anschließend im Badefass.
     </p>
 
     <p>
@@ -561,11 +715,15 @@ footer p {
       du möchtest. Hier gehört die Zeit ganz dir.
     </p>
 
-    <a href="#buchung" class="btn">Jetzt anfragen</a>
+    <a href="#buchung" class="btn">
+      Jetzt anfragen
+    </a>
 
   </div>
 
 </section>
+
+<!-- INNENBEREICH -->
 
 <section class="interior">
 
@@ -601,14 +759,18 @@ footer p {
 <section class="booking" id="buchung">
 
   <div class="booking-intro">
-    <div class="eyebrow">Deine persönliche Auszeit</div>
+
+    <div class="eyebrow">
+      Deine persönliche Auszeit
+    </div>
 
     <h2>Finde deine WALDZEIT.</h2>
 
     <p>
-      Wähle deinen gewünschten Reisezeitraum und sende
-      uns deine unverbindliche Buchungsanfrage.
+      Wähle deinen gewünschten Reisezeitraum und
+      sende uns deine unverbindliche Buchungsanfrage.
     </p>
+
   </div>
 
   <div class="booking-wrap">
@@ -619,16 +781,21 @@ footer p {
 
         <div class="field">
           <label for="arrival">Anreise</label>
-          <input type="date" id="arrival" required>
+          <input type="date"
+                 id="arrival"
+                 required>
         </div>
 
         <div class="field">
           <label for="departure">Abreise</label>
-          <input type="date" id="departure" required>
+          <input type="date"
+                 id="departure"
+                 required>
         </div>
 
         <div class="field">
           <label for="guests">Anzahl der Gäste</label>
+
           <select id="guests" required>
             <option value="1">1 Person</option>
             <option value="2" selected>2 Personen</option>
@@ -641,6 +808,7 @@ footer p {
 
         <div class="field">
           <label for="name">Dein Name</label>
+
           <input type="text"
                  id="name"
                  placeholder="Vor- und Nachname"
@@ -650,6 +818,7 @@ footer p {
 
         <div class="field">
           <label for="email">Deine E-Mail-Adresse</label>
+
           <input type="email"
                  id="email"
                  placeholder="name@beispiel.de"
@@ -660,8 +829,13 @@ footer p {
       </div>
 
       <div class="booking-summary">
+
         <p><strong>Dein gewünschter Aufenthalt</strong></p>
-        <p id="summary">Bitte wähle deine An- und Abreise.</p>
+
+        <p id="summary">
+          Bitte wähle deine An- und Abreise.
+        </p>
+
       </div>
 
       <button type="submit" class="btn">
@@ -669,13 +843,14 @@ footer p {
       </button>
 
       <p class="booking-note">
-        Deine Anfrage ist unverbindlich. Eine Buchung kommt
-        erst nach persönlicher Bestätigung zustande.
+        Deine Anfrage ist unverbindlich. Eine Buchung
+        kommt erst nach persönlicher Bestätigung zustande.
       </p>
 
       <p class="booking-status"
          id="bookingStatus"
-         aria-live="polite"></p>
+         aria-live="polite">
+      </p>
 
     </form>
 
@@ -683,36 +858,48 @@ footer p {
 
 </section>
 
+<!-- KONTAKT -->
+
 <section class="contact" id="kontakt">
 
-  <div class="eyebrow">Wir freuen uns auf dich</div>
+  <div class="eyebrow">
+    Wir freuen uns auf dich
+  </div>
 
   <h2>Deine WALDZEIT beginnt hier.</h2>
 
   <p>
     Du möchtest deinen Aufenthalt planen oder hast
     Fragen zu unserem Ferienhaus?
-    Wir freuen uns auf deine Nachricht.
+    Ich freue mich auf deine Nachricht.
   </p>
 
-  <a class="btn"
-     href="#buchung">
-     Aufenthalt anfragen
+  <a class="btn" href="#buchung">
+    Aufenthalt anfragen
   </a>
 
 </section>
+
+<!-- FOOTER -->
 
 <footer>
 
   <div class="logo">WALDZEIT</div>
 
-  <p>Raus aus dem Alltag. Rein in die WALDZEIT.</p>
+  <p>
+    Raus aus dem Alltag. Rein in die WALDZEIT.
+  </p>
 
-  <p>© 2026 WALDZEIT · Ferienhaus & Wellness</p>
+  <p>
+    © 2026 WALDZEIT · Ferienhaus & Wellness
+  </p>
 
 </footer>
 
+<!-- KALENDER-FUNKTION -->
+
 <script>
+
 const arrival = document.getElementById('arrival');
 const departure = document.getElementById('departure');
 const guests = document.getElementById('guests');
@@ -724,6 +911,7 @@ function localDate(date) {
   const year = date.getFullYear();
   const month = String(date.getMonth()+1).padStart(2,'0');
   const day = String(date.getDate()).padStart(2,'0');
+
   return `${year}-${month}-${day}`;
 }
 
@@ -733,6 +921,7 @@ arrival.min = today;
 departure.min = today;
 
 function updateBooking() {
+
   const start = arrival.value;
   const end = departure.value;
 
@@ -745,18 +934,23 @@ function updateBooking() {
   }
 
   if (arrival.value && departure.value) {
+
     const nights = Math.round(
-      (new Date(departure.value+'T12:00:00') -
-       new Date(arrival.value+'T12:00:00')) /
-       86400000
+      (
+        new Date(departure.value+'T12:00:00') -
+        new Date(arrival.value+'T12:00:00')
+      ) / 86400000
     );
 
     summary.textContent =
       `${arrival.value} bis ${departure.value} · ` +
       `${nights} Übernachtung(en) · ${guests.value} Gäste`;
+
   } else {
+
     summary.textContent =
       'Bitte wähle deine An- und Abreise.';
+
   }
 }
 
@@ -765,20 +959,24 @@ departure.addEventListener('change',updateBooking);
 guests.addEventListener('change',updateBooking);
 
 form.addEventListener('submit',function(event) {
+
   event.preventDefault();
 
   if (!form.reportValidity()) return;
 
   if (departure.value <= arrival.value) {
+
     status.textContent =
       'Bitte wähle eine Abreise nach deiner Anreise.';
+
     return;
   }
 
   const nights = Math.round(
-    (new Date(departure.value+'T12:00:00') -
-     new Date(arrival.value+'T12:00:00')) /
-     86400000
+    (
+      new Date(departure.value+'T12:00:00') -
+      new Date(arrival.value+'T12:00:00')
+    ) / 86400000
   );
 
   const subject = encodeURIComponent(
@@ -786,20 +984,33 @@ form.addEventListener('submit',function(event) {
   );
 
   const body = encodeURIComponent(
+
     'Hallo WALDZEIT-Team,\n\n' +
+
     'ich interessiere mich für einen Aufenthalt.\n\n' +
-    'Name: ' + document.getElementById('name').value + '\n' +
-    'E-Mail: ' + document.getElementById('email').value + '\n' +
+
+    'Name: ' +
+    document.getElementById('name').value + '\n' +
+
+    'E-Mail: ' +
+    document.getElementById('email').value + '\n' +
+
     'Anreise: ' + arrival.value + '\n' +
+
     'Abreise: ' + departure.value + '\n' +
+
     'Übernachtungen: ' + nights + '\n' +
+
     'Gäste: ' + guests.value + '\n\n' +
+
     'Ich freue mich auf eure Rückmeldung.\n'
+
   );
 
   /*
     HIER DEINE ECHTE E-MAIL-ADRESSE EINTRAGEN.
   */
+
   const emailAddress = 'DEINE-EMAIL@BEISPIEL.DE';
 
   status.textContent =
@@ -809,7 +1020,9 @@ form.addEventListener('submit',function(event) {
     'mailto:' + emailAddress +
     '?subject=' + subject +
     '&body=' + body;
+
 });
+
 </script>
 
 </body>
