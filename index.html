@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="WALDZEIT – Dein Ferienhaus mit privater Sauna und Badefass.">
+<title>WALDZEIT – Ferienhaus & Wellness</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --dark:#202820;
+  --green:#596b58;
+  --cream:#f5f2eb;
+  --gold:#b59a6a;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0;
+  font-family:'DM Sans',sans-serif;
+  color:var(--dark);
+  background:#fffefa;
+  line-height:1.7;
+}
+nav {
+  padding:20px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#fffefa;
+  position:sticky;
+  top:0;
+  z-index:5;
+}
+.logo {
+  font:26px 'Playfair Display',serif;
+  letter-spacing:2px;
+}
+nav a {
+  text-decoration:none;
+  color:var(--dark);
+  margin-left:20px;
+  font-size:13px;
+}
+.hero {
+  min-height:650px;
+  display:flex;
+  align-items:flex-end;
+  padding:80px 9%;
+  color:white;
+  background:
+  linear-gradient(90deg,rgba(0,0,0,.65),transparent),
+  url('assets/haus-aussen.webp') center/cover;
+}
+.hero h1 {
+  font:clamp(48px,7vw,85px)/1.1 'Playfair Display',serif;
+  margin:15px 0;
+}
+.hero p { max-width:500px; }
+.btn {
+  display:inline-block;
+  background:var(--dark);
+  color:white;
+  padding:14px 25px;
+  text-decoration:none;
+  margin-top:15px;
+}
+section { padding:85px 9%; }
+h2 {
+  font:clamp(35px,5vw,52px)/1.2 'Playfair Display',serif;
+}
+.eyebrow {
+  color:var(--gold);
+  text-transform:uppercase;
+  letter-spacing:3px;
+  font-size:12px;
+  font-weight:bold;
+}
+.intro {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:55px;
+  align-items:center;
+}
+.intro img {
+  width:100%;
+  height:420px;
+  object-fit:cover;
+}
+.features { background:var(--cream); }
+.feature-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:25px;
+}
+.feature {
+  border-top:1px solid #bbb;
+  padding-top:20px;
+}
+.feature h3 { font-size:17px; }
+.gallery {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+.gallery img {
+  width:100%;
+  height:230px;
+  object-fit:cover;
+  cursor:pointer;
+}
+.gallery img:first-child {
+  grid-row:span 2;
+  height:472px;
+}
+.wellness {
+  background:var(--dark);
+  color:white;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:50px;
+  align-items:center;
+}
+.wellness img {
+  width:100%;
+  height:400px;
+  object-fit:cover;
+}
+.wellness p { color:#ccc; }
+.interior {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:50px;
+  align-items:center;
+}
+.interior img {
+  width:100%;
+  height:400px;
+  object-fit:cover;
+}
+.contact {
+  background:var(--cream);
+  text-align:center;
+}
+footer {
+  background:#182019;
+  color:white;
+  padding:40px 8%;
+  text-align:center;
+}
+footer a { color:white; margin:10px; }
+@media(max-width:750px) {
+  nav { padding:15px 5%; }
+  nav a { margin-left:8px; font-size:11px; }
+  .intro,.wellness,.interior { grid-template-columns:1fr; }
+  .feature-grid { grid-template-columns:1fr 1fr; }
+  .gallery { grid-template-columns:1fr 1fr; }
+  .gallery img:first-child { height:230px; grid-row:auto; }
+  .hero { min-height:570px; padding:60px 7%; }
+  section { padding:65px 7%; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">WALDZEIT</div>
+  <div>
+    <a href="#haus">Haus</a>
+    <a href="#wellness">Wellness</a>
+    <a href="#galerie">Galerie</a>
+    <a href="#kontakt">Kontakt</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div>
+    <div class="eyebrow">Ferienhaus · Sauna · Wellness</div>
+    <h1>Raus aus dem Alltag.<br>Rein in die WALDZEIT.</h1>
+    <p>Ein besonderer Rückzugsort inmitten der Natur. Genieße Ruhe, Komfort und deinen ganz privaten Wellnessmoment.</p>
+    <a class="btn" href="#haus">Unser Ferienhaus entdecken</a>
+  </div>
+</header>
+
+<section class="intro" id="haus">
+  <div>
+    <div class="eyebrow">Willkommen bei WALDZEIT</div>
+    <h2>Dein Ort zum Durchatmen.</h2>
+    <p>Modernes Design, natürliche Materialien und eine entspannte Atmosphäre. Hier kannst du den Alltag hinter dir lassen und neue Energie tanken.</p>
+    <p>Ob gemütliche Stunden im Wohnbereich, ein Kaffee auf der Terrasse oder ein entspannter Wellnessabend – WALDZEIT macht besondere Momente möglich.</p>
+  </div>
+  <img src="assets/terrasse-aussicht.webp" alt="Terrasse mit Aussicht">
+</section>
+
+<section class="features">
+  <div class="eyebrow">Deine Auszeit</div>
+  <h2>Alles für dein Wohlbefinden.</h2>
+  <div class="feature-grid">
+    <div class="feature">
+      <h3>Private Sauna</h3>
+      <p>Wohltuende Wärme und Entspannung.</p>
+    </div>
+    <div class="feature">
+      <h3>Badefass</h3>
+      <p>Ein besonderes Badeerlebnis unter freiem Himmel.</p>
+    </div>
+    <div class="feature">
+      <h3>Modernes Wohnen</h3>
+      <p>Gemütlichkeit und stilvolles Ambiente.</p>
+    </div>
+    <div class="feature">
+      <h3>Natur</h3>
+      <p>Grüne Ausblicke und Ruhe genießen.</p>
+    </div>
+  </div>
+</section>
+
+<section id="galerie">
+  <div class="eyebrow">Einblicke</div>
+  <h2>Entdecke WALDZEIT.</h2>
+  <div class="gallery">
+    <img src="assets/wellness-nacht.webp" alt="Wellness am Abend">
+    <img src="assets/sauna-badefass-tag.webp" alt="Sauna und Badefass">
+    <img src="assets/wohnbereich.webp" alt="Wohnbereich">
+    <img src="assets/kueche-treppe.webp" alt="Küche und Treppe">
+    <img src="assets/schlafzimmer.webp" alt="Schlafzimmer">
+  </div>
+</section>
+
+<section class="wellness" id="wellness">
+  <img src="assets/sauna-aussen.webp" alt="Private Sauna">
+  <div>
+    <div class="eyebrow">Dein privater Spa</div>
+    <h2>Wellness. Ganz privat.</h2>
+    <p>Erlebe die wohltuende Wärme der Sauna und entspanne anschließend im Badefass. Genieße deine persönliche Auszeit – wann immer du möchtest.</p>
+    <a class="btn" href="#kontakt">Jetzt anfragen</a>
+  </div>
+</section>
+
+<section class="interior">
+  <img src="assets/wohnbereich.webp" alt="Wohn- und Essbereich">
+  <div>
+    <div class="eyebrow">Mit Liebe eingerichtet</div>
+    <h2>Ankommen und wohlfühlen.</h2>
+    <p>Helle Räume, warme Holztöne und ausgewählte Details machen WALDZEIT zu deinem gemütlichen Zuhause auf Zeit.</p>
+    <p>Freue dich auf einen offenen Wohn- und Essbereich, eine moderne Küche und einen gemütlichen Schlafbereich.</p>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="eyebrow">Wir freuen uns auf dich</div>
+  <h2>Deine WALDZEIT beginnt hier.</h2>
+  <p>Du möchtest deinen Aufenthalt planen oder hast Fragen?</p>
+  <a class="btn" href="mailto:DEINE-EMAIL@BEISPIEL.DE?subject=Anfrage%20WALDZEIT">
+    Jetzt unverbindlich anfragen
+  </a>
+</section>
+
+<footer>
+  <div class="logo">WALDZEIT</div>
+  <p>Raus aus dem Alltag. Rein in die WALDZEIT.</p>
+  <p>© 2026 WALDZEIT</p>
+  <a href="impressum.html">Impressum</a>
+  <a href="datenschutz.html">Datenschutz</a>
+</footer>
+
+</body>
+</html>
