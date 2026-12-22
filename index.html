@@ -773,7 +773,7 @@
       color: rgba(255,255,255,.55);
     }
 
-    /* Kleine Kontaktpunkte rechts unten */
+    /* Kontaktpunkte rechts unten */
 
     .contact-dots {
       position: fixed;
@@ -783,14 +783,14 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 13px;
+      gap: 11px;
     }
 
     .contact-dot {
-      width: 42px;
-      height: 42px;
-      min-width: 42px;
-      min-height: 42px;
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      min-height: 38px;
       border: 2px solid rgba(255,255,255,.9);
       border-radius: 50%;
       display: flex;
@@ -823,31 +823,10 @@
     }
 
     .contact-dot svg {
-      width: 23px;
-      height: 23px;
+      width: 21px;
+      height: 21px;
       display: block;
       fill: currentColor;
-    }
-
-    /* Nur unsere eigene KI-Schaltfläche öffnet den Chat.
-       Der native Botpress-Launcher wird ausgeblendet. */
-    #bp-web-widget-container,
-    #bp-web-widget {
-      z-index: 9990 !important;
-    }
-
-    body:not(.bp-chat-open) #bp-web-widget-container,
-    body:not(.bp-chat-open) #bp-web-widget {
-      display: none !important;
-      visibility: hidden !important;
-      pointer-events: none !important;
-    }
-
-    body.bp-chat-open #bp-web-widget-container,
-    body.bp-chat-open #bp-web-widget {
-      display: block !important;
-      visibility: visible !important;
-      pointer-events: auto !important;
     }
 
     @media (max-width: 700px) {
@@ -862,11 +841,6 @@
         height: 38px;
         min-width: 38px;
         min-height: 38px;
-      }
-
-      .contact-dot svg {
-        width: 21px;
-        height: 21px;
       }
     }
 
@@ -1579,7 +1553,7 @@
       </svg>
     </button>
 
-    <!-- WhatsApp unten: direkter WhatsApp-Link mit Nachricht -->
+    <!-- WhatsApp unten -->
     <a
       class="contact-dot contact-dot-whatsapp"
       id="whatsappDockButton"
@@ -1605,12 +1579,13 @@
         VdkEdgeWebchat.mount({
           ...webchat,
           mode: "bubble",
-          hideWidget: true,
           baseUrl: "https://vdk-viber-runtime-prod.bot.botpress.host",
           botId: "9c6044ef-6f73-4a12-a4c6-f5872111557c"
         });
       })
-      .catch(error => console.error("Botpress konnte nicht geladen werden:", error));
+      .catch(error => {
+        console.error("Botpress konnte nicht geladen werden:", error);
+      });
   </script>
 
   <script>
@@ -1772,88 +1747,6 @@
     });
 
     document.getElementById("year").textContent = new Date().getFullYear();
-
-    // KI-Assistent: Launcher öffnen oder bei Ladeproblemen WhatsApp verwenden
-    function findInShadowDom(root, selectors) {
-      for (const selector of selectors) {
-        const match = root.querySelector(selector);
-        if (match) return match;
-      }
-
-      for (const element of root.querySelectorAll("*")) {
-        if (!element.shadowRoot) continue;
-        const match = findInShadowDom(element.shadowRoot, selectors);
-        if (match) return match;
-      }
-
-      return null;
-    }
-
-    const aiDockButton = document.getElementById("aiDockButton");
-    let aiChatOpen = false;
-
-    aiDockButton.addEventListener("click", () => {
-      aiChatOpen = !aiChatOpen;
-      document.body.classList.toggle("bp-chat-open", aiChatOpen);
-
-      if (aiChatOpen) {
-        if (window.botpress?.open) {
-          window.botpress.open();
-          return;
-        }
-
-        if (window.VdkEdgeWebchat?.open) {
-          window.VdkEdgeWebchat.open();
-          return;
-        }
-
-        if (window.VdkEdgeWebchat?.toggle) {
-          window.VdkEdgeWebchat.toggle();
-          return;
-        }
-      } else {
-        if (window.botpress?.close) {
-          window.botpress.close();
-          return;
-        }
-
-        if (window.VdkEdgeWebchat?.close) {
-          window.VdkEdgeWebchat.close();
-          return;
-        }
-
-        if (window.botpress?.toggle) {
-          window.botpress.toggle();
-          return;
-        }
-
-        if (window.VdkEdgeWebchat?.toggle) {
-          window.VdkEdgeWebchat.toggle();
-          return;
-        }
-      }
-
-      if (!aiChatOpen) return;
-
-      const launcher = findInShadowDom(document, [
-        "#bp-web-widget-container button",
-        "#bp-web-widget-container [role='button']",
-        "button[class*='webchat']",
-        "button[aria-label*='chat' i]"
-      ]);
-
-      if (launcher) {
-        launcher.click();
-        return;
-      }
-
-      window.open(
-        "https://wa.me/4915118142179?text=" +
-        encodeURIComponent("Moin, ich habe eine Frage zum KI-Assistenten von Dat Lüttje Hus."),
-        "_blank",
-        "noopener,noreferrer"
-      );
-    });
   </script>
 
 </body>
