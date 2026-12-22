@@ -5,7 +5,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#263b2d">
-
   <title>Dat Lüttje Hus – Ferienhaus am Seepark</title>
   <meta name="description" content="Dat Lüttje Hus am Seepark in Kirchheim. Gemütliches Ferienhaus für bis zu 6 Personen mit Sauna, Hot Tub und überdachter Terrasse.">
 
@@ -27,7 +26,6 @@
       --white: #fff;
       --shadow: 0 12px 35px rgba(27,39,29,.10);
       --radius: 18px;
-      --whatsapp: #25D366;
     }
 
     * {
@@ -773,7 +771,7 @@
       color: rgba(255,255,255,.55);
     }
 
-    /* Kontaktpunkte rechts unten */
+    /* Genau zwei Kontaktbuttons rechts unten */
 
     .contact-dots {
       position: fixed;
@@ -787,26 +785,25 @@
     }
 
     .contact-dot {
-      width: 38px;
-      height: 38px;
-      min-width: 38px;
-      min-height: 38px;
-      border: 2px solid rgba(255,255,255,.9);
+      width: 42px;
+      height: 42px;
+      min-width: 42px;
+      min-height: 42px;
+      border: 2px solid rgba(255,255,255,.95);
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #fff;
+      color: white;
       box-shadow: 0 3px 12px rgba(0,0,0,.22);
       cursor: pointer;
-      transition: transform .2s ease, box-shadow .2s ease;
+      transition: transform .2s ease;
       text-decoration: none;
       padding: 0;
     }
 
     .contact-dot:hover {
       transform: scale(1.08);
-      box-shadow: 0 5px 16px rgba(0,0,0,.28);
     }
 
     .contact-dot:focus-visible {
@@ -823,10 +820,24 @@
     }
 
     .contact-dot svg {
-      width: 21px;
-      height: 21px;
+      width: 23px;
+      height: 23px;
       display: block;
       fill: currentColor;
+    }
+
+    /*
+      WICHTIG:
+      Botpress' eigenen FAB ausblenden.
+      Der eigene Button #aiDockButton wird über
+      die Botpress-Einstellung "Custom element" verwendet.
+    */
+
+    .bpFabWrapper,
+    .bpFabContainer {
+      display: none !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
     }
 
     @media (max-width: 700px) {
@@ -841,6 +852,11 @@
         height: 38px;
         min-width: 38px;
         min-height: 38px;
+      }
+
+      .contact-dot svg {
+        width: 21px;
+        height: 21px;
       }
     }
 
@@ -1112,6 +1128,7 @@
           <img src="sauna-aussen.webp" alt="Saunabereich im Außenbereich">
         </button>
 
+        <!-- Zweite Bildrunde für die Endlosgalerie -->
         <button class="gallery-item" data-index="0" aria-label="Haus von außen ansehen">
           <img src="haus-aussen.webp" alt="">
         </button>
@@ -1486,14 +1503,6 @@
               </a>
             </div>
 
-            <div class="contact-line">
-              <strong>Direkt kontaktieren</strong>
-              <a href="https://wa.me/4915118142179?text=Moin%2C%20ich%20habe%20eine%20Frage%20zu%20Dat%20L%C3%BCttje%20Hus."
-                target="_blank" rel="noopener">
-                Nachricht über WhatsApp senden
-              </a>
-            </div>
-
             <a class="btn"
               href="https://wa.me/4915118142179?text=Moin%2C%20ich%20interessiere%20mich%20f%C3%BCr%20Dat%20L%C3%BCttje%20Hus."
               target="_blank" rel="noopener">
@@ -1538,7 +1547,7 @@
     </div>
   </footer>
 
-  <!-- Kleine WhatsApp- und KI-Punkte -->
+  <!-- Die beiden eigenen Buttons -->
   <div class="contact-dots" aria-label="Kontaktmöglichkeiten">
 
     <!-- KI-Assistent oben -->
