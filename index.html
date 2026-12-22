@@ -1767,5 +1767,24 @@
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
 
+  <!-- Botpress KI-Assistent: Dat Lüttje Hus -->
+  <link rel="stylesheet" href="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.css" />
+  <script src="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.js"></script>
+  <script>
+    fetch("https://vdk-viber-runtime-prod.bot.botpress.host/edge/bots/9c6044ef-6f73-4a12-a4c6-f5872111557c/config")
+      .then((res) => res.json())
+      .then(({ webchat }) =>
+        VdkEdgeWebchat.mount({
+          ...webchat,
+          mode: "bubble",
+          baseUrl: "https://vdk-viber-runtime-prod.bot.botpress.host",
+          botId: "9c6044ef-6f73-4a12-a4c6-f5872111557c"
+        })
+      )
+      .catch((error) => {
+        console.error("Der Botpress-Assistent konnte nicht geladen werden:", error);
+      });
+  </script>
+
 </body>
 </html>
