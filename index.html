@@ -1453,7 +1453,7 @@
                 placeholder="Möchtest du uns noch etwas mitteilen?"></textarea>
             </div>
             <button type="submit" class="btn btn-gold">
-              Anfrage per E-Mail senden
+              Anfrage per WhatsApp senden
             </button>
           </form>
 
@@ -1497,9 +1497,10 @@
             </div>
 
             <div class="contact-line">
-              <strong>E-Mail</strong>
-              <a href="mailto:DEINE-EMAIL@BEISPIEL.DE">
-                DEINE-EMAIL@BEISPIEL.DE
+              <strong>Direkt kontaktieren</strong>
+              <a href="https://wa.me/4915118142179?text=Moin%2C%20ich%20habe%20eine%20Frage%20zu%20Dat%20L%C3%BCttje%20Hus."
+                target="_blank" rel="noopener">
+                Nachricht über WhatsApp senden
               </a>
             </div>
 
@@ -1734,47 +1735,70 @@
         return;
       }
 
-      const subject = "Urlaubsanfrage – Dat Lüttje Hus";
-      const body =
-        "Moin,\n\n" +
-        "ich möchte gerne einen Aufenthalt in Dat Lüttje Hus anfragen.\n\n" +
-        "Name: " + name + "\n" +
-        "E-Mail: " + email + "\n" +
-        "Anreise: " + arrival + "\n" +
-        "Abreise: " + departure + "\n" +
-        "Nächte: " + nights + "\n" +
-        "Personen: " + guests + "\n\n" +
-        "Nachricht:\n" + message + "\n\n" +
-        "Viele Grüße";
+      const whatsappUrl =
+        "https://wa.me/4915118142179?text=" +
+        encodeURIComponent(
+          "Moin,\n\n" +
+          "ich möchte gerne einen Aufenthalt in Dat Lüttje Hus anfragen.\n\n" +
+          "Name: " + name + "\n" +
+          "E-Mail: " + email + "\n" +
+          "Anreise: " + arrival + "\n" +
+          "Abreise: " + departure + "\n" +
+          "Nächte: " + nights + "\n" +
+          "Personen: " + guests + "\n\n" +
+          "Nachricht:\n" + message
+        );
 
-      const recipient = "DEINE-EMAIL@BEISPIEL.DE";
-
-      window.location.href =
-        "mailto:" + recipient +
-        "?subject=" + encodeURIComponent(subject) +
-        "&body=" + encodeURIComponent(body);
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
     });
 
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    // KI-Assistent: vorhandenen Botpress-Launcher öffnen
+    // KI-Assistent: Launcher öffnen oder bei Ladeproblemen WhatsApp verwenden
+    function findInShadowDom(root, selectors) {
+      for (const selector of selectors) {
+        const match = root.querySelector(selector);
+        if (match) return match;
+      }
+
+      for (const element of root.querySelectorAll("*")) {
+        if (!element.shadowRoot) continue;
+        const match = findInShadowDom(element.shadowRoot, selectors);
+        if (match) return match;
+      }
+
+      return null;
+    }
+
     document.getElementById("aiDockButton").addEventListener("click", () => {
-      const selectors = [
+      if (window.VdkEdgeWebchat?.open) {
+        window.VdkEdgeWebchat.open();
+        return;
+      }
+
+      if (window.VdkEdgeWebchat?.toggle) {
+        window.VdkEdgeWebchat.toggle();
+        return;
+      }
+
+      const launcher = findInShadowDom(document, [
         "#bp-web-widget-container button",
         "#bp-web-widget-container [role='button']",
         "button[class*='webchat']",
         "button[aria-label*='chat' i]"
-      ];
+      ]);
 
-      for (const selector of selectors) {
-        const launcher = document.querySelector(selector);
-        if (launcher) {
-          launcher.click();
-          return;
-        }
+      if (launcher) {
+        launcher.click();
+        return;
       }
 
-      console.warn("Der Botpress-Launcher wurde nicht gefunden.");
+      window.open(
+        "https://wa.me/4915118142179?text=" +
+        encodeURIComponent("Moin, ich habe eine Frage zum KI-Assistenten von Dat Lüttje Hus."),
+        "_blank",
+        "noopener,noreferrer"
+      );
     });
   </script>
 
