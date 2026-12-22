@@ -1568,6 +1568,8 @@
       class="contact-dot contact-dot-whatsapp"
       id="whatsappDockButton"
       href="https://api.whatsapp.com/send?phone=4915118142179&text=Moin%2C%20ich%20interessiere%20mich%20f%C3%BCr%20Dat%20L%C3%BCttje%20Hus."
+      target="_blank"
+      rel="noopener noreferrer"
       aria-label="Dat Lüttje Hus direkt über WhatsApp kontaktieren"
       title="WhatsApp öffnen">
       <svg viewBox="0 0 32 32" aria-hidden="true">
@@ -1771,6 +1773,16 @@
     }
 
     document.getElementById("aiDockButton").addEventListener("click", () => {
+      if (window.botpress?.open) {
+        window.botpress.open();
+        return;
+      }
+
+      if (window.botpress?.toggle) {
+        window.botpress.toggle();
+        return;
+      }
+
       if (window.VdkEdgeWebchat?.open) {
         window.VdkEdgeWebchat.open();
         return;
