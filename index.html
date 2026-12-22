@@ -829,18 +829,25 @@
       fill: currentColor;
     }
 
-    /* Botpress-Container: Chatfenster bleibt über dem Launcher */
-    #bp-web-widget-container {
+    /* Nur unsere eigene KI-Schaltfläche öffnet den Chat.
+       Der native Botpress-Launcher wird ausgeblendet. */
+    #bp-web-widget-container,
+    #bp-web-widget {
       z-index: 9990 !important;
     }
 
-    body:not(.bp-chat-open) #bp-web-widget-container {
+    body:not(.bp-chat-open) #bp-web-widget-container,
+    body:not(.bp-chat-open) #bp-web-widget {
       display: none !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
     }
 
-    /* Eigene KI-Schaltfläche statt des nativen Botpress-Launchers */
-    body:not(.bp-chat-open) #bp-web-widget-container {
-      pointer-events: none;
+    body.bp-chat-open #bp-web-widget-container,
+    body.bp-chat-open #bp-web-widget {
+      display: block !important;
+      visibility: visible !important;
+      pointer-events: auto !important;
     }
 
     @media (max-width: 700px) {
@@ -1598,6 +1605,7 @@
         VdkEdgeWebchat.mount({
           ...webchat,
           mode: "bubble",
+          hideWidget: true,
           baseUrl: "https://vdk-viber-runtime-prod.bot.botpress.host",
           botId: "9c6044ef-6f73-4a12-a4c6-f5872111557c"
         });
