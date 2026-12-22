@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Botpress KI-Assistent -->
+  <!-- Botpress -->
   <link rel="stylesheet" href="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.css">
 
   <style>
@@ -774,14 +774,14 @@
       color: rgba(255,255,255,.55);
     }
 
-    /* WhatsApp-Button: jetzt links unten */
+    /* WhatsApp rechts unten */
 
     .whatsapp-float {
-      position: fixed;
-      z-index: 1500;
-      left: 22px;
-      right: auto;
-      bottom: 22px;
+      position: fixed !important;
+      z-index: 9999 !important;
+      right: 20px !important;
+      left: auto !important;
+      bottom: 20px !important;
       width: 64px;
       height: 64px;
       border-radius: 50%;
@@ -811,6 +811,21 @@
     .whatsapp-float:focus-visible {
       outline: 3px solid var(--gold);
       outline-offset: 4px;
+    }
+
+    /* Botpress: KI-Assistent oberhalb von WhatsApp */
+
+    #bp-web-widget-container {
+      position: fixed !important;
+      right: 20px !important;
+      left: auto !important;
+      bottom: 100px !important;
+      z-index: 9998 !important;
+    }
+
+    /* Botpress Launcher: falls der Anbieter einen eigenen Launcher nutzt */
+    #bp-web-widget-container iframe {
+      max-height: calc(100vh - 125px);
     }
 
     /* Responsive */
@@ -938,13 +953,18 @@
         min-height: 280px;
       }
 
-      /* WhatsApp bleibt links unten auf dem Smartphone */
       .whatsapp-float {
-        left: 16px;
-        right: auto;
-        bottom: 16px;
+        right: 16px !important;
+        left: auto !important;
+        bottom: 16px !important;
         width: 60px;
         height: 60px;
+      }
+
+      #bp-web-widget-container {
+        right: 16px !important;
+        left: auto !important;
+        bottom: 90px !important;
       }
     }
 
@@ -966,7 +986,6 @@
 
 <body>
 
-  <!-- Navigation -->
   <header>
     <div class="container nav">
       <a href="#start" class="logo">Dat Lüttje <span>Hus</span></a>
@@ -989,7 +1008,6 @@
 
   <main>
 
-    <!-- Hero -->
     <section class="hero" id="start">
       <div class="container">
         <div class="hero-content">
@@ -1008,7 +1026,6 @@
       </div>
     </section>
 
-    <!-- Highlights -->
     <section class="highlights">
       <div class="container highlight-grid">
         <div class="highlight">
@@ -1034,7 +1051,6 @@
       </div>
     </section>
 
-    <!-- About -->
     <section class="section" id="haus">
       <div class="container about-grid">
         <div>
@@ -1061,7 +1077,6 @@
       </div>
     </section>
 
-    <!-- Gallery -->
     <section class="section section-light gallery-section" id="galerie">
       <div class="container center">
         <div class="eyebrow">Ein kleiner Einblick</div>
@@ -1095,7 +1110,6 @@
           <img src="sauna-aussen.webp" alt="Saunabereich im Außenbereich">
         </button>
 
-        <!-- Zweiter Bildsatz für den nahtlosen Galerie-Lauf -->
         <button class="gallery-item" data-index="0" aria-label="Haus von außen ansehen">
           <img src="haus-aussen.webp" alt="">
         </button>
@@ -1125,7 +1139,6 @@
       </p>
     </section>
 
-    <!-- Lightbox -->
     <div class="lightbox" id="lightbox" role="dialog"
       aria-modal="true" aria-label="Bildergalerie">
       <button class="lightbox-close" id="lightboxClose"
@@ -1137,7 +1150,6 @@
         aria-label="Nächstes Bild">›</button>
     </div>
 
-    <!-- Wellness -->
     <section class="section" id="wellness">
       <div class="container center">
         <div class="eyebrow">Tiet för di</div>
@@ -1185,7 +1197,6 @@
       </div>
     </section>
 
-    <!-- Equipment -->
     <section class="section section-light">
       <div class="container">
         <div class="center">
@@ -1199,80 +1210,44 @@
         <div class="equipment-grid">
           <div class="equipment-item">
             <div class="equipment-icon">👨‍👩‍👧‍👦</div>
-            <div>
-              <strong>Bis zu 6 Personen</strong>
-              <span>Für Familie und Freunde</span>
-            </div>
+            <div><strong>Bis zu 6 Personen</strong><span>Für Familie und Freunde</span></div>
           </div>
-
           <div class="equipment-item">
             <div class="equipment-icon">❄️</div>
-            <div>
-              <strong>Klimaanlage</strong>
-              <span>Zum Kühlen und Heizen</span>
-            </div>
+            <div><strong>Klimaanlage</strong><span>Zum Kühlen und Heizen</span></div>
           </div>
-
           <div class="equipment-item">
             <div class="equipment-icon">🏡</div>
-            <div>
-              <strong>Überdachte Terrasse</strong>
-              <span>Gemütlicher Außenbereich</span>
-            </div>
+            <div><strong>Überdachte Terrasse</strong><span>Gemütlicher Außenbereich</span></div>
           </div>
-
           <div class="equipment-item">
             <div class="equipment-icon">♨️</div>
-            <div>
-              <strong>Hot Tub</strong>
-              <span>Holz vor Ort kaufen oder selbst mitbringen</span>
-            </div>
+            <div><strong>Hot Tub</strong><span>Holz vor Ort kaufen oder selbst mitbringen</span></div>
           </div>
-
           <div class="equipment-item">
             <div class="equipment-icon">🔥</div>
-            <div>
-              <strong>Große Sauna</strong>
-              <span>Elektrisch betrieben</span>
-            </div>
+            <div><strong>Große Sauna</strong><span>Elektrisch betrieben</span></div>
           </div>
-
           <div class="equipment-item">
             <div class="equipment-icon">🚿</div>
-            <div>
-              <strong>Außendusche</strong>
-              <span>Zum Abkühlen nach der Sauna</span>
-            </div>
+            <div><strong>Außendusche</strong><span>Zum Abkühlen nach der Sauna</span></div>
           </div>
-
           <div class="equipment-item">
             <div class="equipment-icon">🪑</div>
-            <div>
-              <strong>Holzliege</strong>
-              <span>Für entspannte Momente draußen</span>
-            </div>
+            <div><strong>Holzliege</strong><span>Für entspannte Momente draußen</span></div>
           </div>
-
           <div class="equipment-item">
             <div class="equipment-icon">🍽️</div>
-            <div>
-              <strong>Küche und Essbereich</strong>
-              <span>Für gemeinsame Mahlzeiten</span>
-            </div>
+            <div><strong>Küche und Essbereich</strong><span>Für gemeinsame Mahlzeiten</span></div>
           </div>
-
           <div class="equipment-item">
             <div class="equipment-icon">🛏️</div>
-            <div>
-              <strong>Schlafmöglichkeiten</strong>
-              <span>Für bis zu sechs Gäste</span>
-            </div>
+            <div><strong>Schlafmöglichkeiten</strong><span>Für bis zu sechs Gäste</span></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Prices -->
     <section class="section" id="preise">
       <div class="container center">
         <div class="eyebrow">Gut zu wissen</div>
@@ -1293,34 +1268,19 @@
           <div class="price-details">
             <div class="price-detail">
               <div class="price-detail-icon">🧹</div>
-              <div>
-                <strong>70 € Endreinigung</strong>
-                <small>Einmalig pro Aufenthalt</small>
-              </div>
+              <div><strong>70 € Endreinigung</strong><small>Einmalig pro Aufenthalt</small></div>
             </div>
-
             <div class="price-detail">
               <div class="price-detail-icon">⚡</div>
-              <div>
-                <strong>0,35 € pro kWh</strong>
-                <small>Strom wird zusätzlich berechnet</small>
-              </div>
+              <div><strong>0,35 € pro kWh</strong><small>Strom wird zusätzlich berechnet</small></div>
             </div>
-
             <div class="price-detail">
               <div class="price-detail-icon">🌙</div>
-              <div>
-                <strong>Mindestens 2 Nächte</strong>
-                <small>Mindestaufenthalt</small>
-              </div>
+              <div><strong>Mindestens 2 Nächte</strong><small>Mindestaufenthalt</small></div>
             </div>
-
             <div class="price-detail">
               <div class="price-detail-icon">👥</div>
-              <div>
-                <strong>Bis zu 6 Personen</strong>
-                <small>Im Ferienhaus</small>
-              </div>
+              <div><strong>Bis zu 6 Personen</strong><small>Im Ferienhaus</small></div>
             </div>
           </div>
 
@@ -1332,14 +1292,11 @@
       </div>
     </section>
 
-    <!-- Surroundings -->
     <section class="section section-light" id="umgebung">
       <div class="container surroundings-grid">
         <div>
-          <img src="terrasse-aussicht.webp"
-            alt="Ausblick vom Ferienhaus am Seepark">
+          <img src="terrasse-aussicht.webp" alt="Ausblick vom Ferienhaus am Seepark">
         </div>
-
         <div>
           <div class="eyebrow">Rund um dein Ferienhaus</div>
           <h2>Ruhe genießen und etwas erleben</h2>
@@ -1348,14 +1305,12 @@
             Hier kannst du eine Auszeit genießen und die Umgebung
             ganz in deinem eigenen Tempo entdecken.
           </p>
-
           <ul class="surroundings-list">
             <li>Erholung in und rund um den Seepark</li>
             <li>Gemeinsame Zeit mit Familie und Freunden</li>
             <li>Entspannte Stunden im Ferienhaus</li>
             <li>Ausflüge in die Umgebung von Kirchheim</li>
           </ul>
-
           <a class="btn btn-outline"
             href="https://www.google.com/maps/search/?api=1&query=Seepark+62%2C+36275+Kirchheim%2C+Hessen"
             target="_blank" rel="noopener">
@@ -1365,7 +1320,6 @@
       </div>
     </section>
 
-    <!-- Host -->
     <section class="section" id="gastgeber">
       <div class="container">
         <div class="host-grid">
@@ -1389,7 +1343,6 @@
       </div>
     </section>
 
-    <!-- Guest guide -->
     <section class="section section-green" id="gaestemappe">
       <div class="container">
         <div class="center">
@@ -1434,7 +1387,6 @@
       </div>
     </section>
 
-    <!-- Booking -->
     <section class="section section-light" id="buchung">
       <div class="container center">
         <div class="eyebrow">Deine Auszeit wartet</div>
@@ -1457,12 +1409,10 @@
               <label for="arrival">Anreise</label>
               <input type="date" id="arrival" name="arrival" required>
             </div>
-
             <div class="form-group">
               <label for="departure">Abreise</label>
               <input type="date" id="departure" name="departure" required>
             </div>
-
             <div class="form-group">
               <label for="guests">Anzahl der Personen</label>
               <select id="guests" name="guests" required>
@@ -1475,25 +1425,21 @@
                 <option>6 Personen</option>
               </select>
             </div>
-
             <div class="form-group">
               <label for="name">Dein Name</label>
               <input type="text" id="name" name="name"
                 placeholder="Vor- und Nachname" required>
             </div>
-
             <div class="form-group full">
               <label for="email">Deine E-Mail-Adresse</label>
               <input type="email" id="email" name="email"
                 placeholder="name@beispiel.de" required>
             </div>
-
             <div class="form-group full">
               <label for="message">Deine Nachricht (optional)</label>
               <textarea id="message" name="message"
                 placeholder="Möchtest du uns noch etwas mitteilen?"></textarea>
             </div>
-
             <button type="submit" class="btn btn-gold">
               Anfrage per E-Mail senden
             </button>
@@ -1508,7 +1454,6 @@
       </div>
     </section>
 
-    <!-- Contact -->
     <section class="section" id="kontakt">
       <div class="container">
         <div class="center">
@@ -1566,7 +1511,6 @@
 
   </main>
 
-  <!-- Footer -->
   <footer>
     <div class="container">
       <div class="footer-content">
@@ -1591,7 +1535,7 @@
     </div>
   </footer>
 
-  <!-- WhatsApp-Button: links unten -->
+  <!-- WhatsApp-Button rechts unten -->
   <a
     class="whatsapp-float"
     href="https://wa.me/4915118142179?text=Moin%2C%20ich%20interessiere%20mich%20f%C3%BCr%20Dat%20L%C3%BCttje%20Hus."
@@ -1607,6 +1551,7 @@
 
   <!-- Botpress KI-Assistent -->
   <script src="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.js"></script>
+
   <script>
     fetch("https://vdk-viber-runtime-prod.bot.botpress.host/edge/bots/9c6044ef-6f73-4a12-a4c6-f5872111557c/config")
       .then((res) => res.json())
@@ -1709,7 +1654,6 @@
       }
     }, { passive: true });
 
-    // Pause the moving gallery while the user touches it
     galleryTrack.addEventListener("touchstart", () => {
       galleryTrack.style.animationPlayState = "paused";
     }, { passive: true });
@@ -1718,7 +1662,7 @@
       galleryTrack.style.animationPlayState = "running";
     }, { passive: true });
 
-    // Booking form: email request, not a confirmed booking
+    // Booking form
     const arrivalInput = document.getElementById("arrival");
     const departureInput = document.getElementById("departure");
 
@@ -1785,7 +1729,6 @@
         "&body=" + encodeURIComponent(body);
     });
 
-    // Current year
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
 
