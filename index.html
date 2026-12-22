@@ -834,6 +834,15 @@
       z-index: 9990 !important;
     }
 
+    body:not(.bp-chat-open) #bp-web-widget-container {
+      display: none !important;
+    }
+
+    /* Eigene KI-Schaltfläche statt des nativen Botpress-Launchers */
+    body:not(.bp-chat-open) #bp-web-widget-container {
+      pointer-events: none;
+    }
+
     @media (max-width: 700px) {
       .contact-dots {
         right: 10px;
@@ -1772,26 +1781,51 @@
       return null;
     }
 
-    document.getElementById("aiDockButton").addEventListener("click", () => {
-      if (window.botpress?.open) {
-        window.botpress.open();
-        return;
+    const aiDockButton = document.getElementById("aiDockButton");
+    let aiChatOpen = false;
+
+    aiDockButton.addEventListener("click", () => {
+      aiChatOpen = !aiChatOpen;
+      document.body.classList.toggle("bp-chat-open", aiChatOpen);
+
+      if (aiChatOpen) {
+        if (window.botpress?.open) {
+          window.botpress.open();
+          return;
+        }
+
+        if (window.VdkEdgeWebchat?.open) {
+          window.VdkEdgeWebchat.open();
+          return;
+        }
+
+        if (window.VdkEdgeWebchat?.toggle) {
+          window.VdkEdgeWebchat.toggle();
+          return;
+        }
+      } else {
+        if (window.botpress?.close) {
+          window.botpress.close();
+          return;
+        }
+
+        if (window.VdkEdgeWebchat?.close) {
+          window.VdkEdgeWebchat.close();
+          return;
+        }
+
+        if (window.botpress?.toggle) {
+          window.botpress.toggle();
+          return;
+        }
+
+        if (window.VdkEdgeWebchat?.toggle) {
+          window.VdkEdgeWebchat.toggle();
+          return;
+        }
       }
 
-      if (window.botpress?.toggle) {
-        window.botpress.toggle();
-        return;
-      }
-
-      if (window.VdkEdgeWebchat?.open) {
-        window.VdkEdgeWebchat.open();
-        return;
-      }
-
-      if (window.VdkEdgeWebchat?.toggle) {
-        window.VdkEdgeWebchat.toggle();
-        return;
-      }
+      if (!aiChatOpen) return;
 
       const launcher = findInShadowDom(document, [
         "#bp-web-widget-container button",
